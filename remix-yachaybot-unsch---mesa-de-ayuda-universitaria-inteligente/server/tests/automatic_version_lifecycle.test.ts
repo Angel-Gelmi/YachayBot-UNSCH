@@ -1,0 +1,13 @@
+import {it,expect,vi} from 'vitest';import path from 'node:path';import crypto from 'node:crypto';import request from 'supertest';
+import {actors,app} from './fixtures/http.js';import {config} from '../config.js';import {prisma,closeDatabase,initDatabase} from '../db/prisma.js';import {createBatch,receiveFile} from '../documents/receive.js';import {processNext} from '../jobs/worker.js';import {runQuery} from '../rag/query.js';
+vi.mock('../rag/embeddings.js',()=>({embed:vi.fn(async()=>Array(768).fill(.01))}));
+it('CR-002 V1/V2 automáticas solo en TEST aislado; candidata no desplaza V1, cita conserva bytes tras reconectar',async()=>{
+ const a=await actors();expect(config.installationMode).toBe('ISOLATED_TEST');expect(config.corpusKind).toBe('TEST');config.automaticValidation=true;
+ const receive=async(name:string,documentId?:string)=>{const batch=await createBatch(a.administrador.id,[{fileName:name+'.pdf',title:'FUT ficticio TEST',scope:'BACHILLER',versionLabel:name,...(documentId?{action:'NEW_VERSION',documentId}:{})}]);const r=await receiveFile(batch.items[0].id,path.resolve('server/tests/fixtures/version-pdfs/'+name+'.pdf'),a.administrador.id);return prisma.documentVersion.findUniqueOrThrow({where:{id:r.versionId},include:{originalBlob:true}});};
+ const query=async()=>{const c=await prisma.conversation.create({data:{userId:a.estudiante.id,title:'Fixture aislada'}});return (await runQuery(a.estudiante.id,c.id,'¿Cuántas fotos pide el FUT de bachiller y de qué tamaño?',crypto.randomUUID())).assistantMessage;};
+ const v1=await receive('v1');await processNext();await processNext();const first=await query();expect(first.content).toContain('Dos fotografías tamaño carnet');expect(first.content).toContain('DEMOSTRACIÓN');expect(first.citations[0].documentVersionId).toBe(v1.id);
+ const v2=await receive('v2',v1.documentId);expect((await query()).citations[0].documentVersionId).toBe(v1.id);await processNext();expect((await query()).citations[0].documentVersionId).toBe(v1.id);await processNext();expect((await query()).citations[0].documentVersionId).toBe(v2.id);
+ expect(await prisma.documentPage.count({where:{reviewedBy:{not:null}}})).toBe(0);await closeDatabase();await initDatabase();expect((await query()).citations[0].documentVersionId).toBe(v2.id);
+ const citation=await request(app).get('/api/citations/'+first.citations[0].id).auth(a.estudiante.token,{type:'bearer'});expect(citation.status).toBe(200);expect(citation.body.data.physicalPage).toBe(1);
+ const original=await request(app).get(citation.body.data.originalUrl).auth(a.estudiante.token,{type:'bearer'});expect(original.status).toBe(200);expect(crypto.createHash('sha256').update(original.body).digest('hex')).toBe(v1.originalBlob!.sha256);
+});

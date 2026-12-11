@@ -1,0 +1,104 @@
+{
+  "artifactKind": "planning_inventory_not_runtime_import",
+  "inspectionDate": "2026-12-08",
+  "sourceReadme": "docs/fuentes-oficiales-unsch/README.md",
+  "publicationPolicy": "CR-002: import PENDING; automatically validate provenance and passages, index eligible edition evidence, retain doubtful passages with reasons. Current rules require separately verified scope and validity. Never record automatic checks as human review.",
+  "entries": [
+    {
+      "stableKey": "unsch-fut-bachiller",
+      "path": "docs/fuentes-oficiales-unsch/fut-bachiller.pdf",
+      "sourceUrl": "https://enlinea.unsch.edu.pe/wp-content/uploads/2026/11/FUT-OK-BACHILLER-19112026.pdf",
+      "sha256": "abc323610da4c56e50de851f6b791bc894e7db2c1ebe4fa6ea80c3f3d13662dc",
+      "byteLength": 112323,
+      "physicalPageCount": 2,
+      "pagesWithoutExtractedText": 0,
+      "scopeHint": "BACHILLER",
+      "versionLabelProposal": "download-2026-12-08-abc323610da4",
+      "versionLabelMeaning": "Local copy identifier, not a normative publication date",
+      "provenanceStatus": "PENDING",
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "validityBasis": "Must be validated against original and institutional publication before publishing",
+      "duplicateFileNames": [
+        "FUT-OK-BACHILLER-19112026 (1).pdf",
+        "FUT-OK-BACHILLER-19112026.pdf"
+      ]
+    },
+    {
+      "stableKey": "unsch-fut-titulo",
+      "path": "docs/fuentes-oficiales-unsch/fut-titulo.pdf",
+      "sourceUrl": "https://enlinea.unsch.edu.pe/wp-content/uploads/2026/11/FUT-OK-TITULO-19112026.pdf",
+      "sha256": "277b92f06adc8892293939e58ba260f151f7aeed6360673c947d76b9c4a60c1c",
+      "byteLength": 113028,
+      "physicalPageCount": 2,
+      "pagesWithoutExtractedText": 0,
+      "scopeHint": "TITULO_PROFESIONAL",
+      "versionLabelProposal": "download-2026-12-08-277b92f06adc",
+      "versionLabelMeaning": "Local copy identifier, not a normative publication date",
+      "provenanceStatus": "PENDING",
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "validityBasis": "Must be validated against original and institutional publication before publishing",
+      "duplicateFileNames": [
+        "FUT-OK-TITULO-19112026.pdf"
+      ]
+    },
+    {
+      "stableKey": "unsch-tupa-2026",
+      "path": "docs/fuentes-oficiales-unsch/tupa-2026.pdf",
+      "sourceUrl": "https://enlinea2.unsch.edu.pe/new_transparencia/wp-content/uploads/2026/02/RCU-N%C2%B0-020-2026-UNSCH-CU-Aprueba-TUPA-UNSCH-2026.pdf",
+      "sha256": "11e994b9e1662d51f9165235b917faa1088e928bc653150c1184ec0bbc967ea4",
+      "byteLength": 39943743,
+      "physicalPageCount": 194,
+      "pagesWithoutExtractedText": 191,
+      "scopeHint": "TUPA_2026",
+      "versionLabelProposal": "download-2026-12-08-11e994b9e166",
+      "versionLabelMeaning": "Local copy identifier, not a normative publication date",
+      "provenanceStatus": "PENDING",
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "validityBasis": "Must be validated against original and institutional publication before publishing",
+      "duplicateFileNames": [
+        "RCU-N°-020-2026-UNSCH-CU-Aprueba-TUPA-UNSCH-2026.pdf"
+      ]
+    },
+    {
+      "stableKey": "unsch-estatuto-reformado",
+      "path": "docs/fuentes-oficiales-unsch/estatuto-reformado.pdf",
+      "sourceUrl": "https://enlinea.unsch.edu.pe/wp-content/uploads/2026/04/RAU-No-007-2026-UNSCH-AU.pdf",
+      "sha256": "e654907572caa8bfab532daa4c2eab57ca9a2dcb4c00f2421e5143008171ee82",
+      "byteLength": 24481642,
+      "physicalPageCount": 96,
+      "pagesWithoutExtractedText": 96,
+      "scopeHint": "ESTATUTO",
+      "versionLabelProposal": "download-2026-12-08-e654907572ca",
+      "versionLabelMeaning": "Local copy identifier, not a normative publication date",
+      "provenanceStatus": "PENDING",
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "validityBasis": "Must be validated against original and institutional publication before publishing",
+      "duplicateFileNames": [
+        "RAU-No-007-2026-UNSCH-AU.pdf"
+      ]
+    },
+    {
+      "stableKey": "unsch-calendario-presencial-2026-ii",
+      "path": "docs/fuentes-oficiales-unsch/calendario-presencial-2026-ii.pdf",
+      "sourceUrl": "https://enlinea.unsch.edu.pe/wp-content/uploads/2026/08/CALENDARIO-N2026-2-RCU-No-1618-2026-UNSCH-CU.pdf",
+      "sha256": "a63fc7a153286564f34a56428165ece8583e76f777e6062792a66ad1c18138c7",
+      "byteLength": 1681534,
+      "physicalPageCount": 6,
+      "pagesWithoutExtractedText": 6,
+      "scopeHint": "PRESENCIAL_2026_II",
+      "versionLabelProposal": "download-2026-12-08-a63fc7a15328",
+      "versionLabelMeaning": "Local copy identifier, not a normative publication date",
+      "provenanceStatus": "PENDING",
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "validityBasis": "Must be validated against original and institutional publication before publishing",
+      "duplicateFileNames": [
+        "CALENDARIO-N2026-2-RCU-No-1618-2026-UNSCH-CU.pdf"
+      ]
+    }
+  ]
+}

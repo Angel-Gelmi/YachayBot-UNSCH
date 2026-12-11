@@ -1,0 +1,16 @@
+import pg from 'pg';
+import crypto from 'node:crypto';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+import {afterAll,expect} from 'vitest';
+const runId='yachay_test_'+crypto.randomUUID().replaceAll('-','');
+const adminUrl=process.env.TEST_DATABASE_ADMIN_URL||'postgresql://yachay@127.0.0.1:55432/postgres';
+const admin=new pg.Client({connectionString:adminUrl});await admin.connect();
+await admin.query('CREATE DATABASE "'+runId+'"');await admin.end();
+const url=new URL(adminUrl);url.pathname='/'+runId;
+process.env.DATABASE_URL=url.toString();process.env.UPLOAD_DIR=path.resolve('.data',runId);
+process.env.NODE_ENV='test';process.env.INSTALLATION_MODE=['version_lifecycle.test.ts','constitutional_rag.test.ts'].some(n=>expect.getState().testPath?.endsWith(n))?'ISOLATED_TEST':'INSTITUTIONAL';process.env.GEMINI_API_KEY='';
+if(!url.pathname.startsWith('/yachay_test_')||!process.env.UPLOAD_DIR.includes(runId))throw new Error('Harness isolation failed');
+await fs.mkdir(process.env.UPLOAD_DIR,{recursive:true});
+console.log('ACCEPTANCE_RUN',runId,'PostgreSQL/pgvector',process.env.INSTALLATION_MODE==='ISOLATED_TEST'?'TEST':'OFFICIAL');
+afterAll(async()=>{const {closeDatabase}=await import('../../db/prisma.js');await closeDatabase();});

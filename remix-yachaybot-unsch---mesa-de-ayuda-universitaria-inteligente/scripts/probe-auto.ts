@@ -1,0 +1,5 @@
+﻿import 'dotenv/config';import fs from 'node:fs/promises';import crypto from 'node:crypto';import {positiveCases} from '../tests/e2e/auto_cases.js';
+const base='http://127.0.0.1:3000';const l=await(await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifier:'estudiante@yachay.local',password:process.env.LOCAL_ACCOUNT_PASSWORD})})).json();const token=l.data?.token||l.token;if(!token)throw new Error(JSON.stringify(l));
+const request=async(url:string,body:any)=>(await(await fetch(base+url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)})).json()).data;
+const results=[];for(const c of positiveCases){const conv=await request('/api/chat/conversations',{});const result=await request('/api/chat/query',{conversationId:conv.id,requestId:crypto.randomUUID(),prompt:c.question});console.log(c.key,result?.assistantMessage?.answerStatus,result?.assistantMessage?.content?.slice(0,600));results.push({...c,result});}await fs.writeFile('evidence/auto-passages/probe.json',JSON.stringify(results,null,2));
+

@@ -1,0 +1,12 @@
+import {test,expect} from '@playwright/test';
+import fs from 'node:fs/promises';
+import {login} from './helpers';
+test('T045 catálogo y estado p95, cinco documentos oficiales y presupuesto',async({page})=>{
+ await login(page,'administrador');const measurements:any[]=[];let docs:any[]=[];
+ for(let i=0;i<20;i++){let start=performance.now();const r=await page.request.get('/api/admin/documents');expect(r.status()).toBe(200);docs=(await r.json()).data;measurements.push({kind:'catalog',ms:performance.now()-start});start=performance.now();const status=await page.request.get('/api/admin/document-versions/'+docs[i%5].versions[0].id);expect(status.status()).toBe(200);measurements.push({kind:'status',ms:performance.now()-start});}
+ const p95=(kind:string)=>measurements.filter(m=>m.kind===kind).map(m=>m.ms).sort((a,b)=>a-b)[18];expect(p95('catalog')).toBeLessThanOrEqual(2000);expect(p95('status')).toBeLessThanOrEqual(2000);expect(docs).toHaveLength(5);expect(docs.every(d=>d.corpusKind==='OFFICIAL'&&d.versions[0].availableForChat)).toBe(true);
+ await fs.mkdir('evidence/closure',{recursive:true});await fs.writeFile('evidence/closure/performance.json',JSON.stringify({at:new Date(),expectedP95Ms:2000,catalogP95Ms:p95('catalog'),statusP95Ms:p95('status'),measurements,documents:docs},null,2));
+});
+test('T043 reinicio: enlace histórico y notificación conservan la respuesta pública y el original',async({page})=>{
+ test.skip(process.env.ASSISTANCE_RESTART!=='1','Se ejecuta después de reiniciar el servidor');const c=JSON.parse(await fs.readFile('evidence/assistance/case.json','utf8'));await login(page);await page.goto('/student/tickets/'+c.ticketId);await expect(page).toHaveURL(new RegExp('conversationId='+c.conversationId));await expect(page.getByText(c.officeReply,{exact:true})).toBeVisible();await expect(page.locator('body')).not.toContainText('ENSAYO_INTERNO');await page.goto(c.notification.targetUrl);await page.getByRole('button',{name:/Ver pasaje dudoso/}).first().click();await expect(page.locator('.pdf-frame')).toHaveAttribute('data-render-state','READY');await expect(page.getByText('Página física 4',{exact:true})).toBeVisible();await page.screenshot({path:'evidence/assistance/restart.png',fullPage:true});await fs.writeFile('evidence/assistance/restart.json',JSON.stringify({at:new Date(),caseId:c.ticketId,conversationId:c.conversationId,publicMessage:c.notification.targetUrl,originalPage:4,observed:'PASS'},null,2));
+});

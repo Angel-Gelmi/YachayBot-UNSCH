@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-low": "#eff4ff", "secondary": "#006398", "primary-fixed-dim": "#b0c9e8", "inverse-on-surface": "#eaf1ff", "on-surface": "#0b1c30", "outline-variant": "#c3c6ce", "surface-container-lowest": "#ffffff", "primary": "#001428", "surface-dim": "#cbdbf5", "error": "#ba1a1a", "surface-bright": "#f8f9ff", "on-error": "#ffffff", "on-primary-fixed": "#011d35", "inverse-primary": "#b0c9e8", "on-error-container": "#93000a", "primary-fixed": "#d1e4ff", "secondary-fixed-dim": "#93ccff", "on-primary-container": "#7991af", "on-tertiary-fixed-variant": "#6e3900", "surface-container": "#e5eeff", "surface-container-highest": "#d3e4fe", "tertiary": "#220e00", "tertiary-container": "#401f00", "surface-variant": "#d3e4fe", "on-primary-fixed-variant": "#314863", "on-tertiary-fixed": "#2f1500", "error-container": "#ffdad6", "surface-tint": "#49607c", "outline": "#74777e", "on-surface-variant": "#43474d", "inverse-surface": "#213145", "on-secondary-container": "#00476e", "secondary-container": "#5bb8fe", "on-secondary": "#ffffff", "primary-container": "#0f2942", "on-primary": "#ffffff", "tertiary-fixed": "#ffdcc3", "on-secondary-fixed": "#001d31", "on-secondary-fixed-variant": "#004b73", "on-background": "#0b1c30", "surface": "#f8f9ff", "on-tertiary": "#ffffff", "on-tertiary-container": "#d77503", "secondary-fixed": "#cce5ff", "tertiary-fixed-dim": "#ffb77d", "surface-container-high": "#dce9ff", "background": "#f8f9ff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-sm": "1rem", "space-md": "1rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "margin": "2rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "margin-sm": "1rem" }, "fontFamily": { "label-sm": ["Inter"], "body-sm": ["Inter"], "caption": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-xl": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "caption": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-xl-mobile": ["30px", { "lineHeight": "38px", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-xl": ["40px", { "lineHeight": "48px", "fontWeight": "700" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter-sm flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="Logo CampusFlow" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X1NanYAOMsoRgtKrn-Hq94EffOKR02WijqMGASV12U4lv4SK6L7p5iVFgOLDHyb8r5PHu1tlRoz88tLv9F4Mqf0mdUAAx0dn48dVG3HHnnN8d6Zt00A8u-SQH3bCNzEs_gUcfVGZePzozoPrA6PMmltJhOujyknRXrfJvPLiimtdK0hzUfplFhXgtyHUvNtvKcUjYwfgSJQA-J2iF9N5JPHNRgnaHcnY0cdxy8nPBMLoW9xJB5eOl52oj4"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface leading-none">CampusFlow</span><span class="font-caption text-caption text-on-surface-variant">Tablero</span></div></div><div class="flex items-center gap-space-xs"><div class="flex flex-col items-end"><span class="font-label-sm text-label-sm text-on-surface font-semibold">Semestre VII</span><span class="font-caption text-caption text-secondary font-medium">Ing. de Sistemas</span></div><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0oKQP6F1hXxvOjU9g8KWTblqh018z0gQCB7UDMITPfOlYqPiYkdivVVCRxdmG5jjhUB8lQwfwQNXiKdo33hrRe12kRvD3Pd9e2ThMu7EFR9r5dA0EvdHTgvkAWIaZmhZ6nm8HhZtU6lRzgDJaLraS2AASwmoih8EG3qZpAA4lb1v_HhMIMbBt4H7W2K-1WOPYtmMse_WK-QNdeKiFBywxCXRTakw4jRAJC_nQmGJ2Xxp3K9Ath4rnPg"/><span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-secondary rounded-full ring-2 ring-surface"></span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-gutter-sm space-y-space-md">
+<!-- Resumen Superior / Header de Estudiante -->
+<section class="bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs text-secondary mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span class="font-caption text-caption uppercase tracking-wider font-semibold">Workspace Académico</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface truncate">¡Hola, Camila R.!</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">7mo Semestre • Corte Académico II</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+</div>
+<!-- Progreso Sprint Académico -->
+<div class="space-y-space-xs mb-space-md">
+<div class="flex justify-between items-center text-on-surface font-label-sm text-label-sm">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+          Progreso del Corte II
+        </span>
+<span class="font-semibold text-secondary">68% completado</span>
+</div>
+<div aria-label="Progreso general del corte 68%" aria-valuemax="100" aria-valuemin="0" aria-valuenow="68" class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden" role="progressbar">
+<div class="h-full bg-secondary rounded-full transition-all duration-500" style="width: 68%;"></div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant text-right">Quedan 18 días de evaluaciones</p>
+</div>
+<!-- Métricas Rápidas (3 columnas táctiles) -->
+<div class="grid grid-cols-3 gap-space-xs">
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col items-center text-center shadow-sm">
+<div class="w-7 h-7 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center mb-space-xs">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">3</span>
+<span class="font-caption text-caption text-on-surface-variant line-clamp-1">Urgentes</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col items-center text-center shadow-sm">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center mb-space-xs">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">2</span>
+<span class="font-caption text-caption text-on-surface-variant line-clamp-1">En Equipo</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col items-center text-center shadow-sm">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center mb-space-xs">
+<span class="material-symbols-outlined text-[16px]">event_note</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1</span>
+<span class="font-caption text-caption text-on-surface-variant line-clamp-1">Próx. Examen</span>
+</div>
+</div>
+</section>
+<!-- Filtros Horizontales por Curso -->
+<section aria-label="Filtro de cursos activos">
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1.5 -mx-gutter-sm px-gutter-sm scrollbar-none" id="courseFilterContainer" role="tablist">
+<button aria-selected="true" class="course-chip px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm whitespace-nowrap shadow-sm shrink-0 flex items-center gap-1 transition-colors" role="tab">
+<span class="material-symbols-outlined text-[16px]">apps</span>
+        Todos
+      </button>
+<button aria-selected="false" class="course-chip px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap shrink-0 hover:bg-surface-container-high transition-colors" role="tab">
+        Arquitectura de Software
+      </button>
+<button aria-selected="false" class="course-chip px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap shrink-0 hover:bg-surface-container-high transition-colors" role="tab">
+        Sistemas Distribuidos
+      </button>
+<button aria-selected="false" class="course-chip px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap shrink-0 hover:bg-surface-container-high transition-colors" role="tab">
+        Bases de Datos II
+      </button>
+<button aria-selected="false" class="course-chip px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap shrink-0 hover:bg-surface-container-high transition-colors" role="tab">
+        Inteligencia Artificial
+      </button>
+</div>
+</section>
+<!-- Sección: Próximas Entregas Críticas -->
+<section aria-labelledby="section-entregas-title" class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container animate-pulse"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="section-entregas-title">Próximas Entregas Críticas</h2>
+</div>
+<span class="font-caption text-caption text-secondary font-semibold">2 pendientes</span>
+</div>
+<!-- Tarjeta 1: Arquitectura de Software -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm relative overflow-hidden">
+<!-- Indicador visual lateral de severidad (No depende solo de color: reforzado con badge textual) -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary"></div>
+<div class="pl-1.5 space-y-space-xs">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-caption text-caption text-secondary font-semibold uppercase tracking-wider">SIS-701 • Arquitectura de SW</span>
+<!-- Badge Triple Accesible: Icono + Texto + Contraste Alto -->
+<div aria-label="Prioridad Alta" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">error</span>
+<span>ALTA</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+          Diseño de Microservicios y API Gateway
+        </h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">alarm</span>
+<span class="font-semibold text-on-surface">Mañana, 23:59</span>
+<span class="font-caption text-caption bg-tertiary-fixed/40 text-on-tertiary-fixed-variant px-1.5 py-0.5 rounded font-medium">en 28 hrs</span>
+</div>
+</div>
+<!-- Barra y Criterios -->
+<div class="pl-1.5 space-y-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">checklist</span>
+            3 de 4 criterios cubiertos
+          </span>
+<span class="font-semibold text-on-surface">75%</span>
+</div>
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="75" class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden" role="progressbar">
+<div class="h-full bg-secondary rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<!-- Footer y CTA Principal -->
+<div class="pl-1.5 pt-space-xs flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+<span>Repo: main/v1.2</span>
+</div>
+<button class="px-4 py-2 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-1.5 hover:bg-primary transition-all active:scale-[0.98] shadow-sm">
+<span>Ver detalle de entrega</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Tarjeta 2: Sistemas Distribuidos -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="pl-1.5 space-y-space-xs">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-caption text-caption text-secondary font-semibold uppercase tracking-wider">SIS-704 • Sistemas Distribuidos</span>
+<!-- Badge Prioridad Media -->
+<div aria-label="Prioridad Media" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">change_circle</span>
+<span>MEDIA</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+          Implementación Algoritmo Paxos en Go
+        </h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">calendar_today</span>
+<span class="font-semibold text-on-surface">Jueves 24 Oct, 18:00</span>
+<span class="font-caption text-caption text-on-surface-variant">(Grupal: 3 integrantes)</span>
+</div>
+</div>
+<!-- Barra y Criterios -->
+<div class="pl-1.5 space-y-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">checklist</span>
+            2 de 5 nodos sincronizados
+          </span>
+<span class="font-semibold text-on-surface">40%</span>
+</div>
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="40" class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden" role="progressbar">
+<div class="h-full bg-secondary rounded-full" style="width: 40%;"></div>
+</div>
+</div>
+<!-- Footer y CTA Secundario -->
+<div class="pl-1.5 pt-space-xs flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption">
+<span class="material-symbols-outlined text-[16px]">fork_right</span>
+<span>Branch: consensus-dev</span>
+</div>
+<button class="px-4 py-2 bg-surface-container text-on-surface font-label-md text-label-md rounded-lg flex items-center gap-1 hover:bg-surface-container-high transition-colors active:scale-[0.98]">
+<span>Ver detalle</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Simulador y Galería de Estados del Sistema -->
+<section class="bg-surface-container-low p-space-md rounded-xl space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-secondary">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Vista de Estados</h2>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Pruebas UI</span>
+</div>
+<!-- Pestañas Selectoras de Estado -->
+<div aria-label="Selector de estado para demostración" class="grid grid-cols-4 gap-1 p-1 bg-surface-container-highest rounded-lg text-center" role="tablist">
+<button aria-selected="true" class="tab-btn py-1.5 rounded-md font-caption text-caption font-semibold bg-surface-container-lowest text-on-surface shadow-sm transition-all" id="btn-tab-activas" onclick="switchState('activas')" role="tab">
+        Activas
+      </button>
+<button aria-selected="false" class="tab-btn py-1.5 rounded-md font-caption text-caption text-on-surface-variant hover:text-on-surface transition-all" id="btn-tab-vacio" onclick="switchState('vacio')" role="tab">
+        Vacío
+      </button>
+<button aria-selected="false" class="tab-btn py-1.5 rounded-md font-caption text-caption text-on-surface-variant hover:text-on-surface transition-all" id="btn-tab-carga" onclick="switchState('carga')" role="tab">
+        Cargando
+      </button>
+<button aria-selected="false" class="tab-btn py-1.5 rounded-md font-caption text-caption text-on-surface-variant hover:text-on-surface transition-all" id="btn-tab-error" onclick="switchState('error')" role="tab">
+        Error
+      </button>
+</div>
+<!-- Contenedor Dinámico de Estados -->
+<div class="min-h-[160px] flex items-center justify-center">
+<!-- Estado: Activas (Informativo rápido) -->
+<div class="state-view w-full bg-surface-container-lowest p-space-md rounded-xl text-center space-y-space-xs shadow-sm" id="state-activas">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed mx-auto flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Mostrando 2 entregas de 5 asignaturas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Filtro actual: todos los módulos sincronizados con éxito.</p>
+</div>
+<!-- Estado Vacío (Delight & Friendly) -->
+<div class="state-view w-full hidden bg-surface-container-lowest p-space-lg rounded-xl text-center space-y-space-sm shadow-sm" id="state-vacio">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed mx-auto flex items-center justify-center text-secondary">
+<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+</div>
+<div class="space-y-space-xs max-w-xs mx-auto">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">¡Estás al día!</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            No tienes entregas pendientes en este curso. Aprovecha para repasar apuntes o descansar.
+          </p>
+</div>
+<button class="px-4 py-2 bg-surface-container text-on-surface font-label-md text-label-md rounded-lg inline-flex items-center gap-1.5 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Ver historial de entregas</span>
+</button>
+</div>
+<!-- Estado de Carga (Skeleton Accesible) -->
+<div aria-busy="true" aria-live="polite" class="state-view w-full hidden bg-surface-container-lowest p-space-md rounded-xl space-y-space-sm shadow-sm" id="state-carga">
+<div class="flex items-center gap-space-sm text-secondary">
+<span class="material-symbols-outlined animate-spin text-[22px]">progress_activity</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Sincronizando con campus virtual...</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">Recuperando asignaciones desde Canvas LMS &amp; Moodle API</p>
+<!-- Skeleton Wireframes -->
+<div class="space-y-space-xs pt-space-xs">
+<div class="h-4 bg-surface-container-highest rounded w-3/4 animate-pulse"></div>
+<div class="h-3 bg-surface-container-highest rounded w-1/2 animate-pulse"></div>
+<div class="h-2 bg-surface-container-highest rounded-full w-full animate-pulse mt-2"></div>
+</div>
+</div>
+<!-- Estado de Error Accesible (WCAG AA Resiliente) -->
+<div class="state-view w-full hidden bg-surface-container-lowest p-space-md rounded-xl space-y-space-sm shadow-sm relative overflow-hidden" id="state-error">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-error"></div>
+<div class="pl-2 space-y-space-xs">
+<div class="flex items-center gap-space-xs text-error">
+<span class="material-symbols-outlined text-[22px]">wifi_off</span>
+<span class="font-label-md text-label-md font-bold">Falla de Conexión</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+            Error al sincronizar con Moodle / Canvas (<span class="font-mono text-caption text-error font-semibold">HTTP 503 Service Unavailable</span>).
+          </p>
+<p class="font-caption text-caption text-on-surface-variant">
+            Los datos mostrados pueden no reflejar cambios realizados en los últimos 30 minutos.
+          </p>
+</div>
+<div class="pl-2 pt-space-xs flex items-center gap-space-xs">
+<button class="px-3.5 py-1.5 bg-primary-container text-on-primary font-label-sm text-label-sm rounded-lg flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="switchState('carga'); setTimeout(() =&gt; switchState('activas'), 1200);">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Reintentar sincronización</span>
+</button>
+<button class="px-3 py-1.5 bg-surface-container text-on-surface-variant font-label-sm text-label-sm rounded-lg hover:text-on-surface transition-colors">
+            Diagnóstico
+          </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  function switchState(stateKey) {
+    const states = ['activas', 'vacio', 'carga', 'error'];
+    states.forEach(key => {
+      const view = document.getElementById('state-' + key);
+      const btn = document.getElementById('btn-tab-' + key);
+      if (view) {
+        if (key === stateKey) {
+          view.classList.remove('hidden');
+        } else {
+          view.classList.add('hidden');
+        }
+      }
+      if (btn) {
+        if (key === stateKey) {
+          btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+          btn.classList.remove('text-on-surface-variant');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+          btn.classList.add('text-on-surface-variant');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      }
+    });
+  }
+
+  // Interacción para chips de cursos
+  document.querySelectorAll('.course-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.course-chip').forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        c.classList.add('bg-surface-container', 'text-on-surface-variant');
+        c.setAttribute('aria-selected', 'false');
+      });
+      chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+      chip.setAttribute('aria-selected', 'true');
+    });
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_10px_rgba(0,0,0,0.05)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 transition-colors text-secondary font-semibold" data-path="tablero" href="#"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="font-caption text-caption">Tablero</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 text-on-surface-variant transition-colors hover:text-on-surface" data-path="calendario-semanal" href="#"><span class="material-symbols-outlined text-[24px]">calendar_view_week</span><span class="font-caption text-caption">Semana</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 text-on-surface-variant transition-colors hover:text-on-surface" data-path="entregas" href="#"><span class="material-symbols-outlined text-[24px]">assignment_turned_in</span><span class="font-caption text-caption">Entregas</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-12 text-on-surface-variant transition-colors hover:text-on-surface" data-path="perfil-notificaciones" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-caption text-caption">Perfil</span></a></div></nav></body></html>

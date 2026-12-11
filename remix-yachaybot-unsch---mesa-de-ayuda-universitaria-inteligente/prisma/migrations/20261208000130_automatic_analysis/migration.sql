@@ -1,0 +1,1 @@
+ALTER TABLE "ProcessingJob" ADD COLUMN "stage" text NOT NULL DEFAULT 'EXTRACT';

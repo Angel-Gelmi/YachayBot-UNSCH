@@ -1,0 +1,1 @@
+﻿import pg from 'pg';const db=new pg.Client({connectionString:'postgresql://yachay@127.0.0.1:55432/yachay_test_856727e38e7e478d988bb735944e4d26'});await db.connect();console.log((await db.query('SELECT title,"stableKey" FROM "Document"')).rows);console.log((await db.query('SELECT "fileName",status,"requestedMetadata" FROM "UploadItem" LIMIT 4')).rows);await db.end();

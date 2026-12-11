@@ -1,0 +1,8 @@
+{
+  "name": "Remix YachayBot UNSCH - Mesa de Ayuda Universitaria Inteligente",
+  "description": "Plataforma universitaria inteligente de la UNSCH con arquitectura RAG para consultas académicas, trámites, tickets de atención y normativas institucionales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

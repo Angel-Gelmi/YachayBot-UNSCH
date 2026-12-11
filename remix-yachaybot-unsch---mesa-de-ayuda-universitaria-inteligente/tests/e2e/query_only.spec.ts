@@ -1,0 +1,19 @@
+import {test,expect} from '@playwright/test';
+import fs from 'node:fs/promises';
+import {login} from './helpers';
+
+test('CR-003 consultar, explicar límites y conservar casos históricos sin atención activa',async({page})=>{
+ await fs.mkdir('evidence/query-only',{recursive:true});await login(page);await page.goto('/app/chat');
+ const tickets=(await(await page.request.get('/api/tickets')).json()).data;const codes=['YC-A433BCC8','YC-639E67BA'];const before=tickets.filter((t:any)=>codes.includes(t.code)).map((t:any)=>({id:t.id,code:t.code,status:t.status,areaId:t.areaId,sourceConversationId:t.sourceConversationId}));expect(before).toHaveLength(2);
+ for(const width of [1440,390]){await page.setViewportSize({width,height:1000});await page.goto('/app/chat');await expect(page.getByRole('link',{name:/Trámites|Tickets|Notificaciones|Mesa de Tickets/})).toHaveCount(0);await page.screenshot({path:`evidence/query-only/navigation-${width}.png`,fullPage:true});}
+ await page.getByLabel('Tu pregunta',{exact:true}).fill('¿Cuál es el estado de mi expediente de bachiller?');const wait=page.waitForResponse(r=>r.url().endsWith('/api/chat/query'));await page.getByRole('button',{name:'Enviar consulta',exact:true}).click();const a=(await(await wait).json()).data.assistantMessage;expect(a.answerStatus).toBe('NO_EVIDENCE');expect(a.suggestCreateTicket).toBe(false);expect(a.content).not.toMatch(/solicitar atención|oficina/i);await expect(page.getByRole('button',{name:'Solicitar atención',exact:true})).toHaveCount(0);
+ const closed=before.find((t:any)=>t.code==='YC-A433BCC8');await page.goto('/student/tickets/'+closed.id);await expect(page).toHaveURL(new RegExp('conversationId='+closed.sourceConversationId));await expect(page.getByText(/Ensayo de atención: la redacción del calendario/)).toBeVisible();await expect(page.getByRole('heading',{name:/Mensaje histórico: Personal2/})).toBeVisible();await expect(page.getByRole('button',{name:/Solicitar atención|Enviar respuesta|Derivar/})).toHaveCount(0);await expect(page.locator('body')).not.toContainText('ENSAYO_INTERNO');await page.screenshot({path:'evidence/query-only/legacy-readonly.png',fullPage:true});
+ const after=(await(await page.request.get('/api/tickets')).json()).data.filter((t:any)=>codes.includes(t.code)).map((t:any)=>({id:t.id,code:t.code,status:t.status,areaId:t.areaId,sourceConversationId:t.sourceConversationId}));expect(after).toEqual(before);
+ await page.goto('/app/tramites');await expect(page).toHaveURL(/\/app\/chat$/);
+ await fs.writeFile('evidence/query-only/interface.json',JSON.stringify({at:new Date(),answer:a,before,after,observed:'PASS',externalModelCalls:0},null,2));
+});
+test('CR-003 Administración conserva PDFs y ofrece dos perfiles actuales',async({page})=>{
+ await login(page,'administrador');await page.goto('/admin/documentos');await expect(page.getByRole('button',{name:'Agregar PDF',exact:true})).toBeVisible();const docs=(await(await page.request.get('/api/admin/documents')).json()).data;expect(docs).toHaveLength(5);expect(docs.every((d:any)=>d.corpusKind==='OFFICIAL'&&d.versions[0].availableForChat)).toBe(true);await expect(page.getByRole('link',{name:/Tickets|Áreas Académicas|Panel del Área/})).toHaveCount(0);
+ await page.goto('/admin/usuarios');await page.getByRole('button',{name:'Crear usuario',exact:true}).click();expect(await page.getByRole('combobox',{name:'Rol',exact:true}).locator('option').allTextContents()).toEqual(['Consultante','Administrador']);await expect(page.getByRole('button',{name:'Crear área',exact:true})).toHaveCount(0);await page.screenshot({path:'evidence/query-only/admin-profiles.png',fullPage:true});
+ await fs.writeFile('evidence/query-only/documents.json',JSON.stringify(docs.map((d:any)=>({id:d.id,title:d.title,versions:d.versions.map((v:any)=>({id:v.id,sha256:v.sha256,availableForChat:v.availableForChat,pageCount:v.pageCount,originalSaved:v.originalSaved}))})),null,2));
+});

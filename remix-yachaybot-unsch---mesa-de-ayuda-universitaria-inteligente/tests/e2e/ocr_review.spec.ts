@@ -1,0 +1,24 @@
+import {test,expect} from '@playwright/test';
+import {login} from './helpers';
+import fs from 'node:fs/promises';
+test('Administración: avance por página, motivo, original y filtro persisten al recargar',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});await login(page,'administrador');
+ const docs=(await(await page.request.get('/api/admin/documents')).json()).data;
+ const v=docs.find((d:any)=>d.stableKey==='unsch-calendario-presencial-2026-ii').versions[0];
+ await page.goto('/admin/documentos/'+v.id+'?page=4');
+ await expect(page.getByText('Original guardado: Sí',{exact:true})).toBeVisible();
+ await expect(page.getByText('Disponible para consultas: No',{exact:true})).toBeVisible();
+ await expect(page.getByText('Extraídas: 6/6',{exact:true})).toBeVisible();
+ await expect(page.getByText('Revisadas 0/6 páginas',{exact:true})).toBeVisible();
+ await page.getByLabel('Filtrar páginas').selectOption('PENDING');
+ await expect(page.getByLabel('Página física',{exact:true})).toHaveValue('4');
+ await expect(page.getByLabel('Página física',{exact:true}).locator('option')).toHaveCount(7);
+ await expect(page.locator('.review-grid').getByText(/Revisión humana pendiente: fila exoneración/)).toBeVisible();
+ await expect(page.getByLabel('Texto cotejado con el original')).toHaveValue(/2027-I/);
+ await expect(page.getByRole('button',{name:'Publicar versión revisada',exact:true})).toBeDisabled();
+ await expect(page.locator('.pdf-frame [role=status]')).toHaveCount(0);await expect(page.locator('.pdf-frame canvas')).toBeVisible();
+ await fs.mkdir('evidence/second-increment',{recursive:true});await page.screenshot({path:'evidence/second-increment/calendar-review-desktop.png',fullPage:true});
+ await page.reload();await expect(page.getByLabel('Página física',{exact:true})).toHaveValue('4');await expect(page.getByText('Revisadas 0/6 páginas',{exact:true})).toBeVisible();
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:'evidence/second-increment/calendar-review-mobile.png',fullPage:true});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
+});

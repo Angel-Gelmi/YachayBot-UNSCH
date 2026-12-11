@@ -1,0 +1,801 @@
+// Prisma schema for YachayBot UNSCH (PostgreSQL + pgvector)
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions", "driverAdapters"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+enum Role {
+  STUDENT
+  STAFF
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+}
+
+enum DocumentCategory {
+  REGULATION
+  DIRECTIVE
+  RESOLUTION
+  PROCEDURE
+  CALENDAR
+  FORM
+  MANUAL
+  OTHER
+}
+
+enum VersionStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum ProcessingStatus {
+  PENDING
+  PROCESSING
+  PROCESSED
+  ERROR
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TicketStatus {
+  PENDING
+  ASSIGNED
+  IN_REVIEW
+  ANSWERED
+  CLOSED
+}
+
+enum MessageRole {
+  STAFF
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+enum SupportLevel {
+  HIGH
+  MEDIUM
+  INSUFFICIENT
+}
+
+enum FeedbackRating {
+  HELPFUL
+  NOT_HELPFUL
+}
+
+model User {
+  id             String          @id @default(uuid())
+  name           String
+  email          String          @unique
+  universityCode String          @unique
+  passwordHash   String
+  role           Role            @default(STUDENT)
+  status         UserStatus      @default(ACTIVE)
+  avatarUrl      String?
+  lastLoginAt    DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  studentProfile         StudentProfile?
+  staffProfile           StaffProfile?
+  tickets                Ticket[]                @relation("StudentTickets")
+  assignedTickets        Ticket[]                @relation("AssignedTickets")
+  ticketMessages         TicketMessage[]
+  ticketEvents           TicketEvent[]
+  notifications          Notification[]
+  conversations          Conversation[]
+  auditLogs              AuditLog[]
+  feedbacks              AnswerFeedback[]
+  passwordResetTokens    PasswordResetToken[]
+  sessions               Session[]
+  notificationPreference NotificationPreference?
+
+  @@index([role])
+  @@index([status])
+}
+
+model StudentProfile {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  faculty       String
+  school        String
+  academicCycle String
+  phone         String?
+
+  @@index([userId])
+}
+
+model StaffProfile {
+  id       String  @id @default(uuid())
+  userId   String  @unique
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  areaId   String
+  area     Area    @relation(fields: [areaId], references: [id])
+  position String
+  phone    String?
+
+  @@index([userId])
+  @@index([areaId])
+}
+
+model Area {
+  id                  String         @id @default(uuid())
+  name                String
+  description         String?
+  contactEmail        String
+  phone               String?
+  responsibleUserId   String?
+  status              String         @default("ACTIVE")
+  targetResponseHours Int            @default(24)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  staffProfiles       StaffProfile[]
+  tickets             Ticket[]
+  procedures          Procedure[]
+}
+
+model Document {
+  id          String           @id @default(uuid())
+  title       String
+  category    DocumentCategory
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  stableKey String? @unique
+  corpusKind String @default("TEST")
+  issuer String?
+  versions    DocumentVersion[]
+
+  @@index([category])
+}
+
+model DocumentVersion {
+  scopeDetails Json?
+  id               String            @id @default(uuid())
+  documentId       String
+  document         Document          @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  version          String
+  publicationDate  DateTime?
+  effectiveFrom    DateTime?
+  effectiveUntil   DateTime?
+  status           VersionStatus     @default(DRAFT)
+  filePath         String
+  fileName         String
+  mimeType         String
+  fileSize         Int
+  processingStatus ProcessingStatus  @default(PENDING)
+  processingError  String?
+  processedAt      DateTime?
+  uploadedById     String
+  pageCount        Int?
+  createdAt        DateTime          @default(now())
+
+  originalBlobId String?
+  originalBlob OriginalBlob? @relation(fields: [originalBlobId], references: [id], onDelete: Restrict)
+  sourceUrl String?
+  officialPublicationUrl String?
+  scope String @default("UNVERIFIED")
+  validityBasis String?
+  provenanceStatus ProvenanceStatus @default(PENDING)
+  provenanceReviewedBy String?
+  provenanceReviewedAt DateTime?
+  publicationStatus String @default("DRAFT")
+  publishedBy String?
+  publishedAt DateTime?
+  revision Int @default(0)
+  generations IndexGeneration[]
+  publications DocumentPublication[]
+  imports SourceImport[]
+  uploadItems UploadItem[]
+  @@unique([documentId, version])
+  chunks           DocumentChunk[]
+  citations        AnswerCitation[]
+  procedures       Procedure[]
+  faqs             FAQ[]
+
+  @@index([status])
+  @@index([documentId])
+  @@index([effectiveFrom, effectiveUntil])
+  @@index([processingStatus])
+}
+
+model DocumentChunk {
+  id                String                 @id @default(uuid())
+  documentVersionId String
+  documentVersion   DocumentVersion        @relation(fields: [documentVersionId], references: [id], onDelete: Cascade)
+  chunkIndex        Int
+  content           String                 @db.Text
+  pageStart         Int
+  pageEnd           Int
+  sectionTitle      String?
+  tokenCount        Int?
+  embedding         Unsupported("vector(768)")?
+  createdAt         DateTime               @default(now())
+
+  generationId String?
+  generation IndexGeneration? @relation(fields: [generationId], references: [id], onDelete: Restrict)
+  pageId String?
+  page DocumentPage? @relation(fields: [pageId], references: [id], onDelete: Restrict)
+  startOffset Int?
+  endOffset Int?
+  embeddingIdentity String?
+  citations         AnswerCitation[]
+
+  @@index([documentVersionId])
+  @@index([pageStart])
+}
+
+model Procedure {
+  id                      String                 @id @default(uuid())
+  name                    String
+  slug                    String                 @unique
+  description             String                 @db.Text
+  category                String
+  areaId                  String
+  area                    Area                   @relation(fields: [areaId], references: [id])
+  modality                String                 @default("MIXTA")
+  estimatedTime           String
+  cost                    String
+  status                  String                 @default("ACTIVE")
+  sourceDocumentVersionId String?
+  sourceDocumentVersion   DocumentVersion?       @relation(fields: [sourceDocumentVersionId], references: [id])
+  demoContent             String?
+  createdAt               DateTime               @default(now())
+  updatedAt               DateTime               @updatedAt
+
+  requirements            ProcedureRequirement[]
+  steps                   ProcedureStep[]
+
+  @@index([areaId])
+  @@index([status])
+  @@index([slug])
+}
+
+model ProcedureRequirement {
+  id          String    @id @default(uuid())
+  procedureId String
+  procedure   Procedure @relation(fields: [procedureId], references: [id], onDelete: Cascade)
+  text        String
+  position    Int
+
+  @@index([procedureId])
+}
+
+model ProcedureStep {
+  id          String    @id @default(uuid())
+  procedureId String
+  procedure   Procedure @relation(fields: [procedureId], references: [id], onDelete: Cascade)
+  title       String
+  description String    @db.Text
+  position    Int
+
+  @@index([procedureId])
+}
+
+model FAQ {
+  id                      String           @id @default(uuid())
+  question                String
+  answer                  String           @db.Text
+  category                String
+  status                  String           @default("ACTIVE")
+  sourceDocumentVersionId String?
+  sourceDocumentVersion   DocumentVersion? @relation(fields: [sourceDocumentVersionId], references: [id])
+  createdById             String?
+  createdAt               DateTime         @default(now())
+  updatedAt               DateTime         @updatedAt
+
+  @@index([category])
+  @@index([status])
+}
+
+model Ticket {
+  revision Int @default(0)
+  id                   String          @id @default(uuid())
+  code                 String          @unique
+  studentId            String
+  student              User            @relation("StudentTickets", fields: [studentId], references: [id])
+  areaId               String?
+  area                 Area?           @relation(fields: [areaId], references: [id])
+  assignedToId         String?
+  assignedTo           User?           @relation("AssignedTickets", fields: [assignedToId], references: [id])
+  sourceConversationId String?
+  evidenceContext Json?
+  topicKey String?
+  assistanceOriginMessageId String?
+  category             String
+  subject              String
+  description          String          @db.Text
+  priority             TicketPriority  @default(MEDIUM)
+  status               TicketStatus    @default(PENDING)
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  resolvedAt           DateTime?
+  closedAt             DateTime?
+
+  messages             TicketMessage[]
+  events               TicketEvent[]
+  attachments          Attachment[]
+
+  @@index([status])
+  @@index([areaId])
+  @@index([studentId])
+  @@index([assignedToId])
+  @@index([createdAt])
+}
+
+model TicketMessage {
+  id          String       @id @default(uuid())
+  ticketId    String
+  ticket      Ticket       @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId    String
+  author      User         @relation(fields: [authorId], references: [id])
+  message     String       @db.Text
+  isInternal  Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+
+  attachments Attachment[]
+
+  @@index([ticketId])
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+model TicketEvent {
+  id          String        @id @default(uuid())
+  ticketId    String
+  ticket      Ticket        @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  actorId     String
+  actor       User          @relation(fields: [actorId], references: [id])
+  type        String
+  fromStatus  TicketStatus?
+  toStatus    TicketStatus?
+  description String
+  createdAt   DateTime      @default(now())
+
+  @@index([ticketId])
+  @@index([actorId])
+  @@index([createdAt])
+}
+
+model Attachment {
+  id              String         @id @default(uuid())
+  fileName        String
+  storedName      String
+  mimeType        String
+  size            Int
+  path            String
+  uploadedById    String
+  ticketId        String?
+  ticket          Ticket?        @relation(fields: [ticketId], references: [id])
+  ticketMessageId String?
+  ticketMessage   TicketMessage? @relation(fields: [ticketMessageId], references: [id])
+  createdAt       DateTime       @default(now())
+
+  @@index([ticketId])
+  @@index([ticketMessageId])
+}
+
+model Notification {
+  originKey String? @unique
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  message   String
+  targetUrl String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([readAt])
+  @@index([createdAt])
+}
+
+model NotificationPreference {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  emailAlerts      Boolean  @default(true)
+  inAppAlerts      Boolean  @default(true)
+  ticketUpdates    Boolean  @default(true)
+  academicNotices  Boolean  @default(true)
+  systemBroadcasts Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Session {
+  id               String    @id @default(uuid())
+  sessionTokenHash String    @unique
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt        DateTime
+  lastActiveAt     DateTime  @default(now())
+  createdAt        DateTime  @default(now())
+
+  @@index([sessionTokenHash])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([tokenHash])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  action     String
+  module     String
+  entityType String?
+  entityId   String?
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model KnowledgeGap {
+  id                          String    @id @default(uuid())
+  normalizedQuestion          String
+  sampleQuestion              String
+  category                    String
+  occurrences                 Int       @default(1)
+  lastAskedAt                 DateTime  @default(now())
+  status                      String    @default("OPEN")
+  resolvedByDocumentVersionId String?
+  createdAt                   DateTime  @default(now())
+  updatedAt                   DateTime  @updatedAt
+
+  @@index([status])
+  @@index([category])
+  @@index([occurrences])
+}
+
+model Conversation {
+  id        String        @id @default(uuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  category  String        @default("GENERAL")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  archivedAt DateTime?
+  messages  ChatMessage[]
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model ChatMessage {
+  originKey String? @unique
+  authorName String?
+  officeName String?
+  evidenceContext Json?
+  id                  String           @id @default(uuid())
+  conversationId      String
+  conversation        Conversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role                MessageRole
+  content             String           @db.Text
+  supportLevel        SupportLevel?
+  suggestCreateTicket Boolean          @default(false)
+  followUpQuestions   String[]
+  createdAt           DateTime         @default(now())
+
+  requestId String?
+  answerStatus String?
+  executionId String?
+  claims AnswerClaim[]
+  @@unique([conversationId, requestId, role])
+  citations           AnswerCitation[]
+  feedbacks           AnswerFeedback[]
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model AnswerCitation {
+  evidenceStatus String @default("VERIFIED")
+  id                String          @id @default(uuid())
+  messageId         String
+  message           ChatMessage     @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  documentVersionId String
+  documentVersion   DocumentVersion @relation(fields: [documentVersionId], references: [id])
+  documentChunkId   String
+  documentChunk     DocumentChunk   @relation(fields: [documentChunkId], references: [id])
+  pageStart         Int
+  pageEnd           Int
+  sectionTitle      String?
+  excerpt           String          @db.Text
+  position          Int
+  claimId String?
+  claim AnswerClaim? @relation(fields: [claimId], references: [id], onDelete: Restrict)
+  originalBlobId String?
+  sha256 String?
+  generationId String?
+  pageId String?
+  sourceUrlSnapshot String?
+  titleSnapshot String?
+  versionSnapshot String?
+  startOffset Int?
+  endOffset Int?
+  @@index([messageId])
+  @@index([documentVersionId])
+  @@index([documentChunkId])
+}
+
+model AnswerFeedback {
+  id        String          @id @default(uuid())
+  messageId String
+  message   ChatMessage     @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User            @relation(fields: [userId], references: [id])
+  rating    FeedbackRating
+  reason    String?
+  comment   String?
+  createdAt DateTime        @default(now())
+
+  @@index([messageId])
+  @@index([userId])
+}
+
+
+
+enum ProvenanceStatus {
+ PENDING
+ VERIFIED
+ REJECTED
+}
+model OriginalBlob {
+ id String @id @default(uuid())
+ sha256 String @unique
+ byteLength Int
+ storageKey String @unique
+ mimeType String @default("application/pdf")
+ receivedAt DateTime @default(now())
+ physicalPageCount Int
+ integrityStatus String @default("OK")
+ versions DocumentVersion[]
+}
+model IndexGeneration {
+ id String @id @default(uuid())
+ versionId String
+ version DocumentVersion @relation(fields: [versionId], references: [id], onDelete: Restrict)
+ sequence Int
+ status String @default("QUEUED")
+ extractorVersion String @default("pdfjs")
+ embeddingIdentity String
+ dimensions Int @default(768)
+ pagesTotal Int
+ textRevisionHash String?
+ createdAt DateTime @default(now())
+ readyAt DateTime?
+ basePublicationRevision Int @default(0)
+ reviewedVersionRevision Int @default(0)
+ pages DocumentPage[]
+ chunks DocumentChunk[]
+ publications DocumentPublication[]
+ jobs ProcessingJob[]
+ @@unique([versionId, sequence])
+}
+model PublicationReceipt {
+ id String @id @default(uuid())
+ idempotencyKey String @unique
+ actorId String
+ versionId String
+ generationId String
+ publicationId String
+ publicationRevision Int
+ createdAt DateTime @default(now())
+}
+model DocumentPage {
+ id String @id @default(uuid())
+ generationId String
+ generation IndexGeneration @relation(fields: [generationId], references: [id], onDelete: Restrict)
+ physicalPage Int
+ printedLabel String?
+ width Float @default(0)
+ height Float @default(0)
+ rotation Int @default(0)
+ rawText String @default("") @db.Text
+ reviewedText String? @db.Text
+ textHash String?
+ wordBoxes Json?
+ structuredRows Json?
+ extractionMethod String?
+ extractionStatus String @default("PENDING")
+ reviewStatus String @default("PENDING")
+ error String?
+ reviewedBy String?
+ reviewedAt DateTime?
+ reviewReason String?
+ revision Int @default(0)
+ chunks DocumentChunk[]
+ @@unique([generationId, physicalPage])
+}
+model DocumentPublication {
+ id String @id @default(uuid())
+ documentId String
+ scopeKey String
+ versionId String
+ version DocumentVersion @relation(fields: [versionId], references: [id], onDelete: Restrict)
+ generationId String
+ generation IndexGeneration @relation(fields: [generationId], references: [id], onDelete: Restrict)
+ revision Int @default(1)
+ activatedAt DateTime @default(now())
+ activatedBy String
+ idempotencyKey String @unique
+ @@unique([documentId, scopeKey])
+}
+model ProcessingJob {
+ id String @id @default(uuid())
+ generationId String @unique
+ generation IndexGeneration @relation(fields: [generationId], references: [id], onDelete: Restrict)
+ status String @default("QUEUED")
+ stage String @default("EXTRACT")
+ attempt Int @default(0)
+ leaseOwner String?
+ leaseExpiresAt DateTime?
+ heartbeatAt DateTime?
+ error String?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model UploadBatch {
+ id String @id @default(uuid())
+ actorId String
+ createdAt DateTime @default(now())
+ items UploadItem[]
+}
+model UploadItem {
+ id String @id @default(uuid())
+ batchId String
+ batch UploadBatch @relation(fields: [batchId], references: [id], onDelete: Restrict)
+ actorId String
+ clientItemId String
+ fileName String
+ expectedBytes Int
+ requestedMetadata Json
+ status String @default("WAITING")
+ versionId String?
+ version DocumentVersion? @relation(fields: [versionId], references: [id], onDelete: Restrict)
+ idempotencyKey String
+ requestFingerprint String?
+ receivedAt DateTime?
+ errorCode String?
+ errorDetail String?
+ updatedAt DateTime @updatedAt
+ @@unique([actorId, idempotencyKey])
+ @@unique([batchId, clientItemId])
+}
+model SourceImport {
+ id String @id @default(uuid())
+ manifestKey String
+ expectedHash String
+ versionId String?
+ version DocumentVersion? @relation(fields: [versionId], references: [id], onDelete: Restrict)
+ status String
+ error String?
+ importedAt DateTime @default(now())
+ @@unique([manifestKey, expectedHash])
+}
+model AnswerClaim {
+ id String @id @default(uuid())
+ messageId String
+ message ChatMessage @relation(fields: [messageId], references: [id], onDelete: Restrict)
+ position Int
+ text String
+ supported Boolean
+ citations AnswerCitation[]
+}
+model RagExecution {
+ id String @id @default(uuid())
+ actorId String
+ conversationId String
+ corpusKind String
+ evaluatedAt DateTime @default(now())
+ scope String
+ model String
+ query String
+ retrieved Json
+ resultStatus String
+ details Json
+}
+model Outbox {
+ id String @id @default(uuid())
+ eventType String
+ entityId String
+ payload Json
+ createdAt DateTime @default(now())
+ deliveredAt DateTime?
+}
+
+// CR-002. Raw SQL repository preserves old Prisma relations and historical citations.
+model AutomaticEdition {
+ generationId String @id
+ versionId String
+ status String @default("VALIDATING")
+ method String
+ systemActor String @default("SYSTEM_PASSAGE_VALIDATOR")
+ provenance Json @default("{}")
+ pagesClassified Int @default(0)
+ createdAt DateTime @default(now()) @db.Timestamptz
+ completedAt DateTime? @db.Timestamptz
+ error String?
+ @@index([versionId])
+}
+model PassageValidation {
+ id String @id
+ generationId String
+ pageId String
+ physicalPage Int
+ cacheKey String @unique
+ sourceHash String
+ content String @db.Text
+ context String @default("") @db.Text
+ section String?
+ boxes Json @default("[]")
+ status String
+ reason String
+ method String
+ systemActor String
+ evidence Json @default("{}")
+ chunkId String? @unique
+ createdAt DateTime @default(now()) @db.Timestamptz
+ @@index([generationId,status])
+}
+
+// Ownership and partial open-case uniqueness are enforced by SQL migration 00200.
+model AssistanceRequest {
+ id String @id
+ studentId String
+ requestKey String
+ fingerprint String
+ ticketId String
+ @@unique([studentId,requestKey])
+}
+model CaseMutationReceipt {
+ id String @id
+ actorId String
+ requestId String
+ fingerprint String
+ result Json
+ @@unique([actorId,requestId])
+}
