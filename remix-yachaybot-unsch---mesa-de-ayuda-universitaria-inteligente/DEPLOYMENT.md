@@ -85,4 +85,4 @@ el procesamiento local y no usa modelos de pago.
 - Si `start:public` detecta Vite/desarrollo, un puerto ajeno o catálogo incompleto, no publica.
 
 Estado observado y URL comprobada: `evidence/deployment/public-health.json` y el informe
-`../specs/001-consultar-con-fuentes/deployment-review.md`.
+`../specs/005-operacion-y-despliegue/deployment-review.md`.

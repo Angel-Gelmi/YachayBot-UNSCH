@@ -32,7 +32,7 @@ Los archivos de aplicación se resuelven desde `remix-yachaybot-unsch---mesa-de-
 
 - [X] T055 Verificar consultas completas/parciales/insuficientes, diez citas de los cinco PDF, acceso privado, interfaz móvil/escritorio, originales y casos históricos intactos; registrar aceptación local del nuevo alcance y mantener despliegue público separado.
 
-- [X] T056 Documentar N01–N05 y el plan de avisos en change-CR-004.md y artefactos relacionados.
+- [X] T056 Documentar N01–N05 y el plan de avisos en specs/001-consultar-con-fuentes/history/cambios/change-CR-004.md y artefactos relacionados.
 
 - [X] T057 Implementar un contenedor global accesible y mensajes según resultado real de documentos, acceso e historial/chat, sin avisos repetidos por sondeo.
 

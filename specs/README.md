@@ -24,8 +24,8 @@ Se conservan estas rutas por compatibilidad con el importador, los scripts y el 
 
 - [Constitución](../.specify/memory/constitution.md).
 - [Modelo](001-consultar-con-fuentes/data-model.md), [API](001-consultar-con-fuentes/contracts/api.md), [investigación](001-consultar-con-fuentes/research.md), [pruebas integradas](001-consultar-con-fuentes/quickstart.md) e [inventario de fuentes](001-consultar-con-fuentes/source-inventory.json).
-- [Flujos](001-consultar-con-fuentes/user-flows.md), [cierre local histórico](001-consultar-con-fuentes/closure-review.md), [despliegue](001-consultar-con-fuentes/deployment-review.md).
-- [CR-002: validación automática](001-consultar-con-fuentes/change-CR-002.md), [CR-003: solo consultas](001-consultar-con-fuentes/change-CR-003.md), [CR-004: avisos](001-consultar-con-fuentes/change-CR-004.md), [CR-005: excepción de fuente](001-consultar-con-fuentes/change-CR-005.md), [CR-006: pertinencia](001-consultar-con-fuentes/change-CR-006.md), [CR-007: currículo](001-consultar-con-fuentes/change-CR-007.md).
+- [Flujos](001-consultar-con-fuentes/user-flows.md), [cierre local histórico](001-consultar-con-fuentes/history/informes/closure-review.md), [despliegue](005-operacion-y-despliegue/deployment-review.md).
+- [CR-002: validación automática](001-consultar-con-fuentes/history/cambios/change-CR-002.md), [CR-003: solo consultas](001-consultar-con-fuentes/history/cambios/change-CR-003.md), [CR-004: avisos](001-consultar-con-fuentes/history/cambios/change-CR-004.md), [CR-005: excepción de fuente](001-consultar-con-fuentes/history/cambios/change-CR-005.md), [CR-006: pertinencia](001-consultar-con-fuentes/history/cambios/change-CR-006.md), [CR-007: currículo](001-consultar-con-fuentes/history/cambios/change-CR-007.md).
 - [Registro previo a la organización](001-consultar-con-fuentes/history/pre-organizacion-modular/tasks.md). Sus enlaces y la palabra FEATURE describen la ubicación original; no es una segunda lista ejecutable.
 
 ## Estado al reorganizar

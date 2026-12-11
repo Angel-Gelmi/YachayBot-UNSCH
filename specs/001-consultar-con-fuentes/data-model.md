@@ -3,7 +3,7 @@
 > de oficinas, tickets, derivaciones y la prueba humana P13/SC-003. Los apartados anteriores
 > relativos a esas funciones se conservan como historia, no como obligaciones vigentes.
 > Validación automática, citas, originales, permisos y presupuesto de CR-002 se conservan.
-> Regla y aceptación actuales: [change-CR-003.md](change-CR-003.md). Evidencia previa intacta.
+> Regla y aceptación actuales: [change-CR-003.md](history/cambios/change-CR-003.md). Evidencia previa intacta.
 
 # Modelo de datos y transiciones
 
@@ -12,7 +12,7 @@
 > Los apartados previos que exigen todas las páginas aprobadas/publicación manual describen
 > el diseño sustituido y se conservan como trazabilidad. La revisión humana histórica no se
 > modifica. Consulta de edición identificada y consulta de regla vigente tienen filtros distintos.
-> Implementación/aceptación del cambio: [change-CR-002.md](change-CR-002.md).
+> Implementación/aceptación del cambio: [change-CR-002.md](history/cambios/change-CR-002.md).
 
 
 La migración `20261208000140_passage_validation` aplica CR-002 sobre los modelos existentes.
@@ -162,7 +162,7 @@ Continuación «Agregar PDF»: `ProcessingJob.stage` distingue `EXTRACT` (predet
 - La lógica transaccional se concentra en `server/assistance/service.ts` y sus rutas, montadas antes de los endpoints heredados. Se reutilizan Prisma, sesiones actuales y el outbox existente; esta separación evita mezclar la atención con recepción/OCR.
 
 ## CR-004: avisos de acciones
-Requisitos N01–N05, plan y verificación en [change-CR-004.md](change-CR-004.md). No cambia el esquema persistente ni la elegibilidad de las fuentes.
+Requisitos N01–N05, plan y verificación en [change-CR-004.md](history/cambios/change-CR-004.md). No cambia el esquema persistente ni la elegibilidad de las fuentes.
 
 ## Excepción CR-005
-Véase [change-CR-005.md](change-CR-005.md): aceptación administrativa explícita del original de 138 páginas con enlace referencial advertido, sin afirmar procedencia comprobada ni vigencia actual. La validación de contenido sigue siendo obligatoria.
+Véase [change-CR-005.md](history/cambios/change-CR-005.md): aceptación administrativa explícita del original de 138 páginas con enlace referencial advertido, sin afirmar procedencia comprobada ni vigencia actual. La validación de contenido sigue siendo obligatoria.

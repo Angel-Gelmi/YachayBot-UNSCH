@@ -3,7 +3,7 @@
 > de oficinas, tickets, derivaciones y la prueba humana P13/SC-003. Los apartados anteriores
 > relativos a esas funciones se conservan como historia, no como obligaciones vigentes.
 > Validación automática, citas, originales, permisos y presupuesto de CR-002 se conservan.
-> Regla y aceptación actuales: [change-CR-003.md](change-CR-003.md). Evidencia previa intacta.
+> Regla y aceptación actuales: [change-CR-003.md](history/cambios/change-CR-003.md). Evidencia previa intacta.
 
 # Recorrido de pantallas por rol
 

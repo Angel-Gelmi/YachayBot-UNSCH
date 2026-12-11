@@ -83,5 +83,5 @@ se cambian a `false`. El resultado observado se registra al terminar, sin reutil
 PASS local, 2026-12-11: 55 pruebas de servidor aplicables aprobadas (54 + 1 de cuentas),
 6 contratos de oficina omitidos; 6 pruebas de navegador y 2 después de reiniciar; diez
 respuestas/citas y cinco originales intactos. Tipos/build aprobados. Costo S/ 0 y 0 llamadas
-a modelos externos. Matriz, datos observados y limitaciones: [closure-review.md](closure-review.md).
+a modelos externos. Matriz, datos observados y limitaciones: [closure-review.md](../informes/closure-review.md).
 T053–T055 acreditadas; 53 de 55 IDs acreditados y 2 retirados/sustituidos. Cloudflare no verificado.

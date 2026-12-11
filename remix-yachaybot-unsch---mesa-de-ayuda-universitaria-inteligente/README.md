@@ -2,7 +2,7 @@
 
 Asistente de consultas para estudiantes UNSCH y personas externas con cuenta. Administración
 incorpora PDFs oficiales; el sistema los analiza automáticamente y responde preguntas con
-citas que abren el original. El alcance vigente es [CR-003](../specs/001-consultar-con-fuentes/change-CR-003.md):
+citas que abren el original. El alcance vigente es [CR-003](../specs/001-consultar-con-fuentes/history/cambios/change-CR-003.md):
 consulta documental, sin gestión de trámites, tickets ni derivaciones. Hay dos perfiles
 operativos, consultante y administrador. Los registros de ensayos anteriores se conservan
 como historia; no representan funcionalidades activas ni oficinas reales de la universidad.

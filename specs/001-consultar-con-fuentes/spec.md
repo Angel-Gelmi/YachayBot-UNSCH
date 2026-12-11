@@ -5,7 +5,7 @@
 > de oficinas, tickets, derivaciones y la prueba humana P13/SC-003. Los apartados anteriores
 > relativos a esas funciones se conservan como historia, no como obligaciones vigentes.
 > Validación automática, citas, originales, permisos y presupuesto de CR-002 se conservan.
-> Regla y aceptación actuales: [change-CR-003.md](change-CR-003.md). Evidencia previa intacta.
+> Regla y aceptación actuales: [change-CR-003.md](history/cambios/change-CR-003.md). Evidencia previa intacta.
 
 # Especificación funcional · Consultar trámites con fuentes y continuar la atención
 
@@ -14,7 +14,7 @@
 > Los apartados previos que exigen todas las páginas aprobadas/publicación manual describen
 > el diseño sustituido y se conservan como trazabilidad. La revisión humana histórica no se
 > modifica. Consulta de edición identificada y consulta de regla vigente tienen filtros distintos.
-> Implementación/aceptación del cambio: [change-CR-002.md](change-CR-002.md).
+> Implementación/aceptación del cambio: [change-CR-002.md](history/cambios/change-CR-002.md).
 
 
 **Funcionalidad** 001-consultar-con-fuentes · **Creación** 2026-12-08 · **Estado** Lista para planificación  
@@ -126,10 +126,10 @@ Administración registra el documento y su procedencia, revisa la versión y la 
 - Este documento define criterios de aceptación. La ejecución y sus resultados corresponden a la fase de implementación.
 
 ## CR-004: avisos de acciones
-Requisitos N01–N05, plan y verificación en [change-CR-004.md](change-CR-004.md). No cambia el esquema persistente ni la elegibilidad de las fuentes.
+Requisitos N01–N05, plan y verificación en [change-CR-004.md](history/cambios/change-CR-004.md). No cambia el esquema persistente ni la elegibilidad de las fuentes.
 
 ## Excepción CR-005
-Véase [change-CR-005.md](change-CR-005.md): aceptación administrativa explícita del original de 138 páginas con enlace referencial advertido, sin afirmar procedencia comprobada ni vigencia actual. La validación de contenido sigue siendo obligatoria.
+Véase [change-CR-005.md](history/cambios/change-CR-005.md): aceptación administrativa explícita del original de 138 páginas con enlace referencial advertido, sin afirmar procedencia comprobada ni vigencia actual. La validación de contenido sigue siendo obligatoria.
 
 ## CR-006: respuesta pertinente y breve
-Aplicar [CR-006](change-CR-006.md): selección local de oraciones y fragmentos pertinentes, citas textuales intactas y condiciones conservadas. Sin nuevos servicios de pago ni cambios de esquema.
+Aplicar [CR-006](history/cambios/change-CR-006.md): selección local de oraciones y fragmentos pertinentes, citas textuales intactas y condiciones conservadas. Sin nuevos servicios de pago ni cambios de esquema.

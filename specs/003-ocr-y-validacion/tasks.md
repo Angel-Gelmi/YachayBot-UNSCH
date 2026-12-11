@@ -16,7 +16,7 @@ Los archivos de aplicación se resuelven desde `remix-yachaybot-unsch---mesa-de-
 
 - [X] T032 [US3] Conectar en `server/jobs/worker.ts`, `server/routes.ts` y `src/pages/admin/DocumentPreparationPage.tsx` reintentos por página, filtros y corrección auditada de tablas, fechas y montos. Revisar decisiones junto al original y persistir checkpoints antes de tomar la siguiente página; al reindexar una publicada, crear otra generación.
 
-- [x] T033 [US3] CR-002: clasificar los pasajes de las cinco fuentes (300 páginas), conservar originales/OCR e historia humana; habilitar automáticamente pasajes comprobados y excluir dudas localizadas sin bloquear el documento. Acreditar dos preguntas reales por PDF, diez citas abiertas, duda/ausencia/parcialidad y reinicio; no exige revisar humanamente 300 páginas. Ver T047–T052 y change-CR-002.md.
+- [x] T033 [US3] CR-002: clasificar los pasajes de las cinco fuentes (300 páginas), conservar originales/OCR e historia humana; habilitar automáticamente pasajes comprobados y excluir dudas localizadas sin bloquear el documento. Acreditar dos preguntas reales por PDF, diez citas abiertas, duda/ausencia/parcialidad y reinicio; no exige revisar humanamente 300 páginas. Ver T047–T052 y specs/001-consultar-con-fuentes/history/cambios/change-CR-002.md.
 
 - [x] T047 [US3] Actualizar constitución 2.0.0, spec, plan, T033, contratos, modelo y pruebas; preservar versión anterior y registrar regla sustituida.
 

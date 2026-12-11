@@ -6,8 +6,8 @@ personas externas con cuenta. Administración gestiona documentos y accesos. La 
 activa y las mutaciones del servidor ya no ofrecen trámites, tickets ni atención de oficinas.
 
 Esta aceptación sustituye el cierre anterior, conservado íntegro en
-[history/CR-003/closure-review.md](history/CR-003/closure-review.md).
-La regla autorizada está en [change-CR-003.md](change-CR-003.md) y la constitución 3.0.0.
+[history/CR-003/closure-review.md](../CR-003/closure-review.md).
+La regla autorizada está en [change-CR-003.md](../cambios/change-CR-003.md) y la constitución 3.0.0.
 P13/SC-003 de comprensión de oficina se retiró por cambio de alcance: **no se aprobó 2/2**.
 Sus intentos y respuestas literales permanecen intactos. No se pide otro intento humano.
 
@@ -62,7 +62,7 @@ Se conservaron la publicación de bachiller, OCR, coordenadas, índices y conver
 | Según el calendario presencial 2026-II, ¿cuándo suben las calificaciones finales de los cursos regulares al SIIGE? | Calendario presencial reajustado 2026-II | 4 | Respuesta y original: PASS |
 
 Las respuestas observadas completas, pasajes, IDs de citas, versiones, huellas y las diez
-capturas están en [corpus/results.json](../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/corpus/results.json). Se comprobó SHA-256
+capturas están en [corpus/results.json](../../../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/corpus/results.json). Se comprobó SHA-256
 de los bytes descargados, página física y renderizado del original en cada apertura.
 El FUT de bachiller sigue respondiendo «Cuatro fotografías tamaño pasaporte», página 1,
 inciso d. TUPA conserva S/ 0.10 para copia simple A4 y S/ 0.00 para correo electrónico,
@@ -86,20 +86,20 @@ en la página física 11, identificando la edición consultada.
 
 ## Ejecuciones y límites
 
-- [server-suite.json](../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/server-suite.json): 54 aprobadas, 0 fallidas, 6 omitidas del
-  contrato de oficina retirado. [local-accounts.json](../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/local-accounts.json): 1/1.
+- [server-suite.json](../../../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/server-suite.json): 54 aprobadas, 0 fallidas, 6 omitidas del
+  contrato de oficina retirado. [local-accounts.json](../../../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/local-accounts.json): 1/1.
   Total de servidor: **55 aprobadas y 6 omitidas**, sin presentar omitidas como PASS.
-- [browser/browser-results.json](../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/browser/browser-results.json): 6/6.
-  [restart/browser-results.json](../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/restart/browser-results.json): 2/2 después de detener
+- [browser/browser-results.json](../../../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/browser/browser-results.json): 6/6.
+  [restart/browser-results.json](../../../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/restart/browser-results.json): 2/2 después de detener
   y arrancar nuevamente el servidor. Conservación del hilo histórico y cita FUT en móvil.
 - `typecheck.log` y `build.log`: `npm run lint` y `npm run build`, código de salida 0.
 - El corpus oficial de esta instalación no se volvió a procesar: se reutilizaron OCR,
   texto, cajas y pasajes. Los ensayos de recepción/publicación/versiones se hicieron en
   bases y almacenes de prueba separados. Las pruebas viejas de oficina quedaron omitidas.
-- [environment-cost.json](../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/environment-cost.json): embeddings E5 locales, generación
+- [environment-cost.json](../../../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/environment-cost.json): embeddings E5 locales, generación
   extractiva, **0 llamadas a modelos externos, S/ 0**. Hubo solicitudes de tipografía a
   Google Fonts en el navegador; no se afirma ausencia total de tráfico externo.
-- [code-manifest.json](../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/code-manifest.json) registra las huellas del código probado.
+- [code-manifest.json](../../../../remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/query-only/code-manifest.json) registra las huellas del código probado.
   El entorno no contiene repositorio Git; no se inventó un commit.
 
 El sistema explica la duda del calendario p. 4: dos fechas sin conector no acreditan un
@@ -123,7 +123,7 @@ terminar mostrando Mis consultas. No crear un trámite ni representar una oficin
 **Aceptación local: cerrada para CR-003.** Posteriormente se comprobó acceso público
 temporal por Cloudflare Tunnel con 3/3 pruebas tras reiniciar producción. Los datos y el
 procesamiento siguen locales, conforme a la decisión de mantener S/ 0. No es alojamiento
-íntegro en Cloudflare. URL, resultados y limitaciones: [deployment-review.md](deployment-review.md).
+íntegro en Cloudflare. URL, resultados y limitaciones: [deployment-review.md](../../../005-operacion-y-despliegue/deployment-review.md).
 No quedan solicitudes de comprensión humana para este alcance.
 
 ## Aceptación adicional CR-004 · avisos de acciones

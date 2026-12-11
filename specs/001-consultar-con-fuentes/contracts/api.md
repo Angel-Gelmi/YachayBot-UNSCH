@@ -3,7 +3,7 @@
 > de oficinas, tickets, derivaciones y la prueba humana P13/SC-003. Los apartados anteriores
 > relativos a esas funciones se conservan como historia, no como obligaciones vigentes.
 > Validación automática, citas, originales, permisos y presupuesto de CR-002 se conservan.
-> Regla y aceptación actuales: [change-CR-003.md](../change-CR-003.md). Evidencia previa intacta.
+> Regla y aceptación actuales: [change-CR-003.md](../history/cambios/change-CR-003.md). Evidencia previa intacta.
 
 # Contratos de interfaz propuestos
 
@@ -12,7 +12,7 @@
 > Los apartados previos que exigen todas las páginas aprobadas/publicación manual describen
 > el diseño sustituido y se conservan como trazabilidad. La revisión humana histórica no se
 > modifica. Consulta de edición identificada y consulta de regla vigente tienen filtros distintos.
-> Implementación/aceptación del cambio: [change-CR-002.md](../change-CR-002.md).
+> Implementación/aceptación del cambio: [change-CR-002.md](../history/cambios/change-CR-002.md).
 
 
 Base `/api`. Diseño normativo para implementación; estas rutas no se consideran disponibles
@@ -155,7 +155,7 @@ Range de original autorizado; intento de forzar corpus TEST; titularidad de conv
 nota interna excluida de JSON, notificación y contexto; rol/área revocados efectivos.
 
 ## CR-004: presentación de resultados
-El cliente distingue éxito de recepción, duplicado y error; TECHNICAL_ERROR no se presenta como éxito aunque HTTP sea 200. Los avisos no alteran el contrato ni reemplazan los estados persistentes. Véase [CR-004](../change-CR-004.md).
+El cliente distingue éxito de recepción, duplicado y error; TECHNICAL_ERROR no se presenta como éxito aunque HTTP sea 200. Los avisos no alteran el contrato ni reemplazan los estados persistentes. Véase [CR-004](../history/cambios/change-CR-004.md).
 
 ## Excepción explícita de fuente
-Contrato y restricciones de POST /api/admin/document-versions/:id/source-exception: [CR-005](../change-CR-005.md). sourceWarning se expone en versión y cita; respuestas incluyen el aviso. No se marca verified=true.
+Contrato y restricciones de POST /api/admin/document-versions/:id/source-exception: [CR-005](../history/cambios/change-CR-005.md). sourceWarning se expone en versión y cita; respuestas incluyen el aviso. No se marca verified=true.

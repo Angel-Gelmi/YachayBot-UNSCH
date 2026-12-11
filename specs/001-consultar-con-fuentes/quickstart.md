@@ -3,14 +3,14 @@
 > de oficinas, tickets, derivaciones y la prueba humana P13/SC-003. Los apartados anteriores
 > relativos a esas funciones se conservan como historia, no como obligaciones vigentes.
 > Validación automática, citas, originales, permisos y presupuesto de CR-002 se conservan.
-> Regla y aceptación actuales: [change-CR-003.md](change-CR-003.md). Evidencia previa intacta.
+> Regla y aceptación actuales: [change-CR-003.md](history/cambios/change-CR-003.md). Evidencia previa intacta.
 
 ## Aceptación vigente CR-003 · 2026-12-11
 
 **PASS local**: consultar documentos, verificar fuentes y conservar el historial. Se
 mantienen únicamente los recorridos de consultante/administrador. No ejecutar pasos de
 oficina descritos en los ensayos históricos de este archivo. P13 no se solicita ni se aprueba.
-La matriz vigente, resultados observados y evidencias están en [closure-review.md](closure-review.md).
+La matriz vigente, resultados observados y evidencias están en [closure-review.md](history/informes/closure-review.md).
 
 Reproducción desde la aplicación (servidor local iniciado):
 
@@ -42,13 +42,13 @@ personal, notificaciones y comprensión de oficina siguientes son exclusivamente
 > Los apartados previos que exigen todas las páginas aprobadas/publicación manual describen
 > el diseño sustituido y se conservan como trazabilidad. La revisión humana histórica no se
 > modifica. Consulta de edición identificada y consulta de regla vigente tienen filtros distintos.
-> Implementación/aceptación del cambio: [change-CR-002.md](change-CR-002.md).
+> Implementación/aceptación del cambio: [change-CR-002.md](history/cambios/change-CR-002.md).
 
 > **Recorrido actual CR-002:** Agregar PDF → PDF recibido → extracción/OCR por página →
 > contraste de pasajes → índice local → Disponible en el chat. Las dudas se muestran
 > con página, motivo y original; no requieren aprobación para usar los demás pasajes.
 > El balance actual y las pruebas observadas están en
-> [automatic-passages-review.md](automatic-passages-review.md). Los cierres de incrementos
+> [automatic-passages-review.md](history/informes/automatic-passages-review.md). Los cierres de incrementos
 > anteriores que aparecen más abajo son registros históricos, no instrucciones de
 > aprobación obligatoria vigentes.
 
@@ -322,7 +322,7 @@ a los escenarios completos P01–P17 ni a todos los criterios SC de la funcional
 
 ## Segundo incremento — estado observado el 2026-12-08
 
-Alcance de continuación: **T031–T035**, sin iniciar T036. El [balance detallado](second-increment-review.md) contiene la tabla de los cinco documentos, herramientas y versiones, matriz esperado/observado P08–P11b/P17, consultas, enlaces a páginas y lista de revisión humana.
+Alcance de continuación: **T031–T035**, sin iniciar T036. El [balance detallado](history/informes/second-increment-review.md) contiene la tabla de los cinco documentos, herramientas y versiones, matriz esperado/observado P08–P11b/P17, consultas, enlaces a páginas y lista de revisión humana.
 
 El OCR terminó: TUPA 194/194, estatuto 96/96 y calendario 6/6; los FUT conservan texto digital 2/2 cada uno. Poppler 23.13.0 a 300 dpi, Tesseract 5.5.1/spa y PDF.js 6.5.438 están comprobados en el entorno del servidor. Cero páginas fallidas. Se conserva por página texto bruto, cajas, confianza y número físico; el cotejo corrige una propuesta sin borrar el bruto. Una fila o bloque de tabla corregido conserva encabezados, unidades y notas al fragmentar.
 
@@ -342,7 +342,7 @@ Evidencias reproducibles en `remix-yachaybot-unsch---mesa-de-ayuda-universitaria
 
 Se corrigió un fallo encontrado por las nuevas paráfrasis: dos palabras comunes del formulario no bastan para declarar respaldo alto sobre otro trámite. La generación extractiva exige mayor cobertura textual y se abstiene cuando falta. También se retiró la afirmación de haber tomado un pasaje en respuestas sin evidencia. Esta comprobación negativa no sustituye la evaluación positiva de paráfrasis tras publicar TUPA/calendario. La atención efectiva de la oficina y la comprensión del estudiante siguen reservadas a T036–T043.
 
-Dirección: <http://127.0.0.1:3000>. Accesos, instrucciones de cotejo y resultados condicionados a publicación: [balance del segundo incremento](second-increment-review.md).
+Dirección: <http://127.0.0.1:3000>. Accesos, instrucciones de cotejo y resultados condicionados a publicación: [balance del segundo incremento](history/informes/second-increment-review.md).
 
 Cierre final: **7/7 pruebas de navegador aprobadas**, TypeScript y build correctos, `sources:verify -- --stored` con cinco originales íntegros y código 0. Se verificó ausencia de `.specify/extensions.yml`; no hay hooks posteriores configurados. T031/T032/T034/T035 marcadas; T033 pendiente, T036 sin iniciar.
 
@@ -383,7 +383,7 @@ La demostración no añadió aprobaciones humanas. Los documentos institucionale
 
 ## Cierre vigente CR-002 — validación automática, 2026-12-08
 
-Este cierre sustituye el requisito de revisión/publicación humana del registro histórico anterior. **5 de 5 documentos consultables**: dos respuestas y dos citas abiertas por PDF, recuperadas desde el portal. [Informe completo, preguntas, resultados y capturas](automatic-passages-review.md).
+Este cierre sustituye el requisito de revisión/publicación humana del registro histórico anterior. **5 de 5 documentos consultables**: dos respuestas y dos citas abiertas por PDF, recuperadas desde el portal. [Informe completo, preguntas, resultados y capturas](history/informes/automatic-passages-review.md).
 
 | Original | Páginas procesadas | Pasajes consultables | Dudosos |
 |---|---:|---:|---:|
@@ -404,7 +404,7 @@ Pruebas: suite de servidor 45/45, seis comprobaciones finales de validación/rei
 ## Aceptación integrada T036–T046 · 2026-12-08 (America/Lima)
 
 Este registro actualiza el estado de ejecución; los balances anteriores son históricos.
-Informe, acceso, cuentas y guion: [closure-review.md](closure-review.md).
+Informe, acceso, cuentas y guion: [closure-review.md](history/informes/closure-review.md).
 Evidencias bajo `remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/evidence/`.
 Código identificado mediante `closure/code-manifest.json`; entorno/costo mediante
 `closure/environment-cost.json`. Se usan motores locales reales; los fallos de disco,
@@ -450,7 +450,7 @@ de diez casos, sin truncarlas para decidir aprobación. Tiempos de API: p95 cat�
 estado 814.60 ms (20 mediciones por ruta). Confirmación visible ≤5 s pasó antes del timeout
 del primer guion de OCR; duración exacta no conservada. OCR y chat se miden por separado en
 reportes de navegador y trabajos, sin imponerles el límite de confirmación. Los intentos
-fallidos están conservados y explicados en [closure-review.md](closure-review.md).
+fallidos están conservados y explicados en [closure-review.md](history/informes/closure-review.md).
 
 T043 no se marca completa: la rúbrica exige respuesta humana y la navegación del asistente
 no la sustituye. T046 tiene documentación consolidada pero no aceptación integral aprobada.
@@ -467,9 +467,9 @@ No se completa la respuesta ni se cambia el umbral de aprobación 2/2. T043 y T0
 abiertas por este resultado; no hay cambios de código ni nuevas pruebas técnicas en este registro.
 
 ## CR-004: avisos de acciones
-Requisitos N01–N05, plan y verificación en [change-CR-004.md](change-CR-004.md). No cambia el esquema persistente ni la elegibilidad de las fuentes.
+Requisitos N01–N05, plan y verificación en [change-CR-004.md](history/cambios/change-CR-004.md). No cambia el esquema persistente ni la elegibilidad de las fuentes.
 
 Resultado observado CR-004: 5/5 pruebas aprobadas con tests/e2e/action_notices.spec.ts; tipos y compilación PASS. Lote mixto a 390/1440 px y errores/éxitos de metadatos/chat usan dobles HTTP; consulta y cita del FUT reales. Informe: APP/evidence/action-notices/README.md.
 
 ## Excepción CR-005
-Véase [change-CR-005.md](change-CR-005.md): aceptación administrativa explícita del original de 138 páginas con enlace referencial advertido, sin afirmar procedencia comprobada ni vigencia actual. La validación de contenido sigue siendo obligatoria.
+Véase [change-CR-005.md](history/cambios/change-CR-005.md): aceptación administrativa explícita del original de 138 páginas con enlace referencial advertido, sin afirmar procedencia comprobada ni vigencia actual. La validación de contenido sigue siendo obligatoria.

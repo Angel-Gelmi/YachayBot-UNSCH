@@ -5,7 +5,7 @@
 > Los apartados previos que exigen todas las páginas aprobadas/publicación manual describen
 > el diseño sustituido y se conservan como trazabilidad. La revisión humana histórica no se
 > modifica. Consulta de edición identificada y consulta de regla vigente tienen filtros distintos.
-> Implementación/aceptación del cambio: [change-CR-002.md](change-CR-002.md).
+> Implementación/aceptación del cambio: [change-CR-002.md](history/cambios/change-CR-002.md).
 
 
 Fecha: 2026-12-08. Alcance: lectura del código, extracción local de los cinco PDF,

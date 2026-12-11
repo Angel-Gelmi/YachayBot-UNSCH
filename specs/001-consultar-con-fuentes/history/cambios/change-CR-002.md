@@ -29,7 +29,7 @@ Los importes/plazos del TUPA requieren además un encabezado del procedimiento c
 
 ## Evidencia de ejecución
 
-La aceptación ejecutada y sus resultados esperados/observados se documentan en [automatic-passages-review.md](automatic-passages-review.md). Las evidencias completas se conservan en `evidence/auto-passages/` de la aplicación; los intentos fallidos también se conservan y no se contabilizan como aprobados.
+La aceptación ejecutada y sus resultados esperados/observados se documentan en [automatic-passages-review.md](../informes/automatic-passages-review.md). Las evidencias completas se conservan en `evidence/auto-passages/` de la aplicación; los intentos fallidos también se conservan y no se contabilizan como aprobados.
 
 La prueba de carga nueva descubrió un fallo de Tesseract con rutas largas de Windows. El validador 1.2.0 conserva el recorte y su caché durables, pero entrega a Tesseract una copia temporal de ruta corta, que elimina al terminar. Un fallo técnico regional se informa por separado de una ambigüedad del original y permite reintentar sin subir de nuevo el PDF. El reintento conserva la generación anterior para las citas y reutiliza el texto y el raster de sus páginas.
 

@@ -30,9 +30,9 @@ Los archivos de aplicación se resuelven desde `remix-yachaybot-unsch---mesa-de-
 
 - [x] T052 [US1] Ejecutar diez preguntas/citas reales, tres casos difíciles, reinicio y regresión; tabla por PDF con observado y pendientes. No declara terminado T036–T046.
 
-- [X] T059 Seleccionar oraciones completas pertinentes, conservar condiciones, tablas y citas exactas; retirar texto técnico repetido. Verificar regresión y documentar preguntas para estudiantes. Acreditación: change-CR-006.md; 6 pruebas de relevancia, 6 de RAG/citas, 10 consultas de recuperación/composición, tipos, compilación y 1 prueba real de navegador con cita FUT.
+- [X] T059 Seleccionar oraciones completas pertinentes, conservar condiciones, tablas y citas exactas; retirar texto técnico repetido. Verificar regresión y documentar preguntas para estudiantes. Acreditación: specs/001-consultar-con-fuentes/history/cambios/change-CR-006.md; 6 pruebas de relevancia, 6 de RAG/citas, 10 consultas de recuperación/composición, tipos, compilación y 1 prueba real de navegador con cita FUT.
 
-- [X] T060 Respetar serie/semestre numérico en recuperación y composición, identificar tabla dudosa y verificar la pregunta exacta con apertura del original. Evidencia en change-CR-007.md.
+- [X] T060 Respetar serie/semestre numérico en recuperación y composición, identificar tabla dudosa y verificar la pregunta exacta con apertura del original. Evidencia en specs/001-consultar-con-fuentes/history/cambios/change-CR-007.md.
 
 - [X] T062 Acreditar conteo estructurado de la serie 100 con dos lecturas, 3 consultas reales y apertura de cita multipágina. Subtarea de T061; T061 permanece abierta para otros campos y falsos conflictos.
 
