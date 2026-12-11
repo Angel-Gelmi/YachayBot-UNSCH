@@ -244,3 +244,6 @@ el conteo de tareas de esta funcionalidad. Véase `deployment-review.md`.
 
 ### Acreditación CR-004
 T056–T058 verificadas: tipos/compilación y 5/5 pruebas de navegador. Evidencia: APP/evidence/action-notices/README.md. Total actualizado: 58 IDs, 56 acreditados y 2 retirados/sustituidos; cero pendientes del alcance registrado. Los balances anteriores son históricos.
+
+## CR-006: respuestas centradas en la pregunta
+- [X] T059 Seleccionar oraciones completas pertinentes, conservar condiciones, tablas y citas exactas; retirar texto técnico repetido. Verificar regresión y documentar preguntas para estudiantes. Acreditación: change-CR-006.md; 6 pruebas de relevancia, 6 de RAG/citas, 10 consultas de recuperación/composición, tipos, compilación y 1 prueba real de navegador con cita FUT.

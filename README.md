@@ -28,3 +28,5 @@ Abre **[YachayBot.code-workspace](YachayBot.code-workspace)** en VS Code para ve
 Usa **npm** y `package-lock.json` para instalar las dependencias. Se conserva la ruta f?sica de la aplicaci?n porque los servicios locales y las rutas de datos dependen de ella.
 
 Consulta el [registro de organizaci?n](docs/organizacion.md) para conocer los archivos retirados y las comprobaciones realizadas.
+
+- [Preguntas probadas para el chatbot](docs/preguntas-para-yachaybot.md)

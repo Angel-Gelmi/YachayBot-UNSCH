@@ -24,10 +24,9 @@ export async function runQuery(actorId:string,conversationId:string,prompt:strin
  }catch(error:any){technicalError='No se pudo consultar o generar la respuesta. Conservamos tu pregunta; puedes reintentar.';console.error('[RAG]',error.message);}
  const answerStatus=technicalError?'TECHNICAL_ERROR':!claims.length?'NO_EVIDENCE':unansweredParts.length?'PARTIAL':'ANSWERED';
  const supportLevel=technicalError?null:!claims.length?'INSUFFICIENT':unansweredParts.length?'MEDIUM':'HIGH';
- const label=config.corpusKind==='TEST'?'DEMOSTRACIÓN: información ficticia, sin validez institucional\n\n':claims.some(c=>c.chunk.publication.editionOnly)?'Según la edición identificada en la cita. Esto no confirma por sí solo qué regla está vigente hoy.\n\n':'';
+ const label=config.corpusKind==='TEST'?'DEMOSTRACIÓN: información ficticia, sin validez institucional\n\n':claims.some(c=>c.chunk.publication.editionOnly)?'Según la edición citada; vigencia actual no comprobada.\n\n':'';
  const sourceWarnings=[...new Set(claims.map(c=>c.chunk.publication.sourceWarning).filter(Boolean))].join('\n');
  const content=(sourceWarnings?sourceWarnings+'\n\n':'')+label+(technicalError||[...claims.map(c=>c.text),...unansweredParts].join('\n\n'))+
-   (!technicalError&&claims.length>0&&mode==='EXTRACTIVE'?'\n\nModo extractivo: respuesta tomada del pasaje recuperado.':'')+
    (answerStatus!=='ANSWERED'&&!technicalError?'\n\nPuedes reformular la pregunta. Tu conversación se conserva en Mis consultas.':'');
  return prisma.$transaction(async tx=>{
    await tx.$executeRawUnsafe('SELECT pg_advisory_xact_lock(hashtext($1))',conversationId+requestId);

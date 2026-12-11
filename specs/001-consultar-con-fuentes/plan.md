@@ -211,3 +211,6 @@ Requisitos N01–N05, plan y verificación en [change-CR-004.md](change-CR-004.m
 
 ## Excepción CR-005
 Véase [change-CR-005.md](change-CR-005.md): aceptación administrativa explícita del original de 138 páginas con enlace referencial advertido, sin afirmar procedencia comprobada ni vigencia actual. La validación de contenido sigue siendo obligatoria.
+
+## CR-006: respuesta pertinente y breve
+Aplicar [CR-006](change-CR-006.md): selección local de oraciones y fragmentos pertinentes, citas textuales intactas y condiciones conservadas. Sin nuevos servicios de pago ni cambios de esquema.

@@ -9,6 +9,35 @@ function terms(q:string){
  return (normalize(q).match(/[a-z]{4,}/g)||[]).filter(t=>!['cuantas','cuantos','cuanto','cuando','cuales','documento','bachiller','titulo','profesional','tamano','segun','pide','para','como','cual','estatuto','tupa','calendario','presencial','quien','sobre','debo','adjuntar','aparece','indica','fecha','fechas'].includes(t))
    .map(t=>t.startsWith('foto')?'fotograf':/^(requisit|requie|requer)/.test(t)?'requisito':t);
 }
+// Select complete sentences, never truncate amounts, conditions or table rows.
+// The quote remains an exact substring of the retrieved, validated passage.
+export function focusedQuote(query:string,content:string){
+ const q=normalize(query);
+ if(/\b(detall|explica|resume|resumen|todos|todas|requisitos)\w*/.test(q))return content;
+ // Tables keep their headers, units and related cells together.
+ if(content.includes('|'))return content;
+ if(/formato/i.test(content)&&content.includes('\n\n')){
+   const wanted=terms(query);
+   const paragraphs=[...content.matchAll(/[^\n]+(?:\n(?!\n)[^\n]+)*/g)];
+   const spans:string[]=[];
+   for(let i=0;i<paragraphs.length;i++)for(let j=i;j<Math.min(i+12,paragraphs.length);j++){
+     const span=content.slice(paragraphs[i].index!,paragraphs[j].index!+paragraphs[j][0].length);
+     if(wanted.length&&wanted.every(t=>normalize(span).includes(t.slice(0,6))))spans.push(span);
+   }
+   return spans.sort((a,b)=>a.length-b.length)[0]||content;
+ }
+ const units=[...content.matchAll(/[\s\S]+?(?:[.!?](?=\s|$)|$)/g)].map(m=>({text:m[0],start:m.index!,end:m.index!+m[0].length}));
+ if(units.length<2)return content;
+ const wanted=terms(query).filter(t=>!['articulo','universidad','puede','podria','quiero','saber','favor','responde','dime'].includes(t));
+ if(!wanted.length)return content;
+ const scores=units.map(u=>wanted.filter(t=>normalize(u.text).includes(t.slice(0,6))).length);
+ const max=Math.max(...scores);if(!max)return content;
+ const selected=scores.map((score,i)=>score===max?i:-1).filter(i=>i>=0);
+ let first=selected[0],last=selected[selected.length-1];
+ // Preserve dependent qualifications, exceptions and conditions following the answer.
+ while(last+1<units.length&&/^\s*(sin embargo|excepto|salvo|siempre|si |cuando |no obstante|este |esta |dicho |dicha )/i.test(units[last+1].text))last++;
+ return content.slice(units[first].start,units[last].end).trim();
+}
 export async function composeAnswer(query:string,chunks:any[]){
  const q=normalize(query), ai=getGeminiClient();
  const mode=ai?'GEMINI':'EXTRACTIVE';
@@ -43,7 +72,8 @@ export async function composeAnswer(query:string,chunks:any[]){
  });
  if(!candidates.length)return noEvidence;
  const best=candidates[0];
- const quote=photo?(best.content.split('\n').find((s:string)=>/fotograf/.test(normalize(s)))||best.content):best.content;
+ const rawQuote=photo?(best.content.split('\n').find((s:string)=>/fotograf/.test(normalize(s)))||best.content):best.content;
+ const quote=focusedQuote(query,rawQuote);
  // Contradictory evidence for the same requested object cannot be silently resolved.
  const distinct=new Set(candidates.filter(c=>c.score>=best.score-0.03).map(c=>extractClaim(photo?(c.content.split('\n').find((s:string)=>/fotograf/.test(normalize(s)))||c.content):c.content)));
  if(distinct.size>1)return {...noEvidence,unansweredParts:['Hay pasajes que discrepan; los documentos disponibles no permiten dar una respuesta concluyente.']};
