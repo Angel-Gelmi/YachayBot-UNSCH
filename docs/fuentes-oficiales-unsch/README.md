@@ -21,3 +21,7 @@ Consulta y descarga el 8 de diciembre de 2026. Estos archivos son copias de las 
 - fut-bachiller.pdf — abc323610da4c56e50de851f6b791bc894e7db2c1ebe4fa6ea80c3f3d13662dc
 - fut-titulo.pdf — 277b92f06adc8892293939e58ba260f151f7aeed6360673c947d76b9c4a60c1c
 - tupa-2026.pdf — 11e994b9e1662d51f9165235b917faa1088e928bc653150c1184ec0bbc967ea4
+
+## Copias locales
+
+Se conservan ?nicamente los cinco nombres can?nicos del inventario. Las seis descargas con nombres alternativos se retiraron despu?s de comprobar que sus SHA-256 coinciden con estos originales. `duplicateFileNames` en el inventario conserva los nombres hist?ricos para documentar la deduplicaci?n; no exige que existan esos archivos.

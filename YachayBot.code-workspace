@@ -1,0 +1,41 @@
+{
+  "folders": [
+    {
+      "name": "YachayBot ? Aplicaci?n",
+      "path": "remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente"
+    },
+    {
+      "name": "Documentaci?n y PDF",
+      "path": "docs"
+    },
+    {
+      "name": "Especificaciones",
+      "path": "specs"
+    },
+    {
+      "name": "Spec Kit",
+      "path": ".specify"
+    },
+    {
+      "name": "Habilidades",
+      "path": ".agents"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.cache": true,
+      "**/.pgdata": true,
+      "**/build": true,
+      "**/dist": true,
+      "**/test-results": true,
+      "**/playwright-report": true,
+      "**/__pycache__": true
+    },
+    "search.exclude": {
+      "**/.runtime": true,
+      "**/.data": true,
+      "**/evidence": true
+    }
+  }
+}
