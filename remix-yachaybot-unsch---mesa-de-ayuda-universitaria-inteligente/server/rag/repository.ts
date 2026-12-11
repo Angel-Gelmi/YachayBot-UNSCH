@@ -2,6 +2,7 @@ import {sourceAccepted} from '../documents/source-exception.js';
 import { prisma } from '../db/prisma.js';
 import { config } from '../config.js';
 import { embed } from './embeddings.js';
+import {academicSeries,matchesAcademicSeries} from './academic-series.js';
 export function normalize(text:string){return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 export function queryScope(query:string,requested?:string){
  if(requested)return requested;
@@ -55,13 +56,14 @@ export async function retrieve(query:string, options:{at?:Date;scope?:string;lim
  const important=tokens.filter(t=>!stop.has(t)).map(t=>t.startsWith('foto')?'fotograf':t);
  const article=normalize(query).match(/articulo\s+(\d+)/)?.[1];
  const articleMatch=(text:string)=>!article||new RegExp('art[ií]culo\\s+'+article+'[.\\sº°]','i').test(text);
- const chunks=rows.filter(row=>articleMatch(row.content)).map(row=>{
+ const chunks=rows.filter(row=>articleMatch(row.content)&&matchesAcademicSeries(query,row.content)).map(row=>{
    const publication=publications.find(p=>p.generationId===row.generationId)!;
    const lexical=important.length?important.filter(t=>normalize(row.content).includes(t.slice(0,6))).length/important.length:0;
    return {...row,score:Number(row.similarity)*0.7+lexical*0.3,publication};
  }).sort((a,b)=>b.score-a.score||a.pageStart-b.pageStart).slice(0,options.limit||8);
  const doubts=await prisma.$queryRawUnsafe<any[]>('SELECT pv.*,v.version,d.title FROM "PassageValidation" pv JOIN "DocumentPage" p ON p.id=pv."pageId" JOIN "IndexGeneration" g ON g.id=p."generationId" JOIN "DocumentVersion" v ON v.id=g."versionId" JOIN "Document" d ON d.id=v."documentId" WHERE pv."generationId"=ANY($1::text[]) AND pv.status=\'DOUBTFUL\'',ids);
- const warnings=doubts.filter(d=>articleMatch(d.content)).map(d=>({...d,match:important.filter(t=>normalize(d.content).includes(t.slice(0,6))).length/Math.max(important.length,1)})).filter(d=>d.match>=.7&&important.length>=2).sort((a,b)=>b.match-a.match).slice(0,2);
+ const series=academicSeries(query);
+ const warnings=doubts.filter(d=>articleMatch(d.content)&&matchesAcademicSeries(query,d.content)).map(d=>({...d,match:series?1:important.filter(t=>normalize(d.content).includes(t.slice(0,6))).length/Math.max(important.length,1)})).filter(d=>d.match>=.7&&important.length>=2).sort((a,b)=>b.match-a.match).slice(0,2);
  return {at,scope:scope||'GENERAL',publications,chunks,warnings,intent};
 }
 export interface RagSearchResult {chunk:any;score:number;vectorSimilarity:number;lexicalScore:number}

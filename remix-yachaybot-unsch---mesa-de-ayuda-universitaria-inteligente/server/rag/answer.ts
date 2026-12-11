@@ -1,6 +1,7 @@
 import { getGeminiClient } from '../gemini.js';
 import { config } from '../config.js';
 import { normalize } from './repository.js';
+import {matchesAcademicSeries} from './academic-series.js';
 export function extractClaim(quote:string){
  return quote.trim().replace(/^[a-z]\s*[).]\s*/i,'').replace(/\s*\(0*\d+\)/g,'').replace(/\s+/g,' ').trim();
 }
@@ -39,6 +40,7 @@ export function focusedQuote(query:string,content:string){
  return content.slice(units[first].start,units[last].end).trim();
 }
 export async function composeAnswer(query:string,chunks:any[]){
+ chunks=chunks.filter(c=>matchesAcademicSeries(query,c.content));
  const q=normalize(query), ai=getGeminiClient();
  const mode=ai?'GEMINI':'EXTRACTIVE';
  const noEvidence={claims:[] as any[],unansweredParts:['No hay evidencia suficiente para responder esta consulta.'],mode};

@@ -4,6 +4,7 @@ import { config } from '../config.js';
 import { ensure } from '../documents/errors.js';
 import { retrieve } from './repository.js';
 import { composeAnswer } from './answer.js';
+import {academicSeries} from './academic-series.js';
 export async function runQuery(actorId:string,conversationId:string,prompt:string,requestId:string,scope?:string){
  const conversation=await prisma.conversation.findFirst({where:{id:conversationId,userId:actorId,archivedAt:null}});
  ensure(conversation,'NOT_FOUND','Consulta no encontrada.',404);
@@ -19,6 +20,9 @@ export async function runQuery(actorId:string,conversationId:string,prompt:strin
    retrieved=await retrieve(prompt,{scope});
    const answer=await composeAnswer(prompt,retrieved.chunks);
    claims=answer.claims;unansweredParts=answer.unansweredParts;mode=answer.mode;
+   if(!claims.length&&academicSeries(prompt)&&retrieved.warnings?.length){
+     unansweredParts=[`No puedo confirmar el número de cursos de la serie ${academicSeries(prompt)}: la tabla correspondiente tiene diferencias de lectura y todavía no ofrece evidencia validada para contar las asignaturas. Puedes abrir el pasaje señalado para consultar el original.`];
+   }
    if(retrieved.warnings?.length&&(!claims.length||unansweredParts.length)){unansweredParts.push(...retrieved.warnings.map((w:any)=>`${w.title}, página ${w.physicalPage}: ${w.reason} Este pasaje no se usa como afirmación concluyente.`));}
    if(retrieved.intent==='CURRENT_RULE'&&!claims.length)unansweredParts.push('No se ha comprobado evidencia vigente y aplicable para esta pregunta. Puedes preguntar qué dice una edición identificada del documento.');
  }catch(error:any){technicalError='No se pudo consultar o generar la respuesta. Conservamos tu pregunta; puedes reintentar.';console.error('[RAG]',error.message);}

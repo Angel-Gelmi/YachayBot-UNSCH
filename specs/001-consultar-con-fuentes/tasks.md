@@ -247,3 +247,7 @@ T056–T058 verificadas: tipos/compilación y 5/5 pruebas de navegador. Evidenci
 
 ## CR-006: respuestas centradas en la pregunta
 - [X] T059 Seleccionar oraciones completas pertinentes, conservar condiciones, tablas y citas exactas; retirar texto técnico repetido. Verificar regresión y documentar preguntas para estudiantes. Acreditación: change-CR-006.md; 6 pruebas de relevancia, 6 de RAG/citas, 10 consultas de recuperación/composición, tipos, compilación y 1 prueba real de navegador con cita FUT.
+
+## CR-007: consultas del currículo aportado
+- [X] T060 Respetar serie/semestre numérico en recuperación y composición, identificar tabla dudosa y verificar la pregunta exacta con apertura del original. Evidencia en change-CR-007.md.
+- [ ] T061 Resolver y contrastar tablas de páginas 26–27 para contar asignaturas por semestre; corregir falsos conflictos en preguntas del currículo y acreditar respuestas positivas.
