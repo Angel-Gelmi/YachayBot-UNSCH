@@ -40,3 +40,7 @@ Los archivos de aplicación se resuelven desde `remix-yachaybot-unsch---mesa-de-
 
 ## Historial y evidencia
 [Registro anterior íntegro](../001-consultar-con-fuentes/history/pre-organizacion-modular/tasks.md). [Informes y reglas compartidas](../README.md#documentos-compartidos). Las tareas completadas no se reabren por esta reorganización.
+
+- [X] T063 Aplicar FR-004-06 en App.tsx y Sidebar.tsx: menú administrativo estable de tres opciones, historial dentro del chat, redirección de Inicio heredado y verificación real escritorio/móvil, sin alterar navegación del consultante.
+
+Evidencia T063 (2026-12-11): `npm run lint` y `npm run build` PASS. Playwright con sesión real de administrador a 1440 y 390 px: Documentos → chat → Mis consultas → recarga → Usuarios → Documentos, tres enlaces estables y chat activo en historial; /app/dashboard redirige al chat. Sesión de estudiante conserva sus tres enlaces e Inicio. Capturas locales en `evidence/navigation/admin-1440.png` y `admin-390.png`; ejecutor local `.runtime/check-admin-navigation.mjs`. No se modificaron PDFs, datos, permisos ni recuperación RAG.

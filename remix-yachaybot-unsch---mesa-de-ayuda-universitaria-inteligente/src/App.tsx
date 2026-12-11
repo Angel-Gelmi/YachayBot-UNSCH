@@ -53,6 +53,16 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; allowedRoles?: strin
   return <>{children}</>;
 };
 
+// Keep the administrator shell when opening the shared chat and history.
+const QueryLayout = () => {
+  const { role } = useAuth();
+  return role === 'ADMIN' ? <AdminLayout /> : <StudentLayout />;
+};
+const QueryHome = () => {
+  const { role } = useAuth();
+  return role === 'ADMIN' ? <Navigate to="/app/chat" replace /> : <StudentDashboard />;
+};
+
 const RootRedirect: React.FC = () => {
   const { user, role, loading } = useAuth();
 
@@ -92,12 +102,12 @@ export default function App() {
             path="/app"
             element={
               <ProtectedRoute allowedRoles={['STUDENT', 'ADMIN', 'STAFF']}>
-                <StudentLayout />
+                <QueryLayout />
               </ProtectedRoute>
             }
           >
             <Route index element={<Navigate to="/app/dashboard" replace />} />
-            <Route path="dashboard" element={<StudentDashboard />} />
+            <Route path="dashboard" element={<QueryHome />} />
             <Route path="chat" element={<YachayBotChatPage />} />
             <Route path="consultas" element={<MyQueriesPage />} />
             <Route path="tramites" element={<Navigate to="/app/chat" replace />} />

@@ -20,3 +20,9 @@ Aplica transversalmente a 001–003; la operación y credenciales locales se ges
 
 ## Trazabilidad
 Los IDs T se conservan del plan original. El alcance vigente se interpreta con la [constitución](../../.specify/memory/constitution.md), los cambios CR y el [índice](../README.md).
+
+## Navegación administrativa consistente (2026-12-11)
+- **FR-004-06** El administrador mantiene Documentos, Usuarios y Consultar a YachayBot en todas las pantallas, incluido el historial. El menú depende del rol, no del prefijo de URL.
+- Mis consultas es un acceso dentro del chat; no abre otro portal ni agrega Administrar documentos al menú. La sección de chat permanece activa al abrir su historial.
+- El acceso administrativo heredado a /app/dashboard redirige al chat. El consultante conserva Inicio, Consultar a YachayBot y Mis consultas.
+- Comprobar ida y vuelta Documentos → chat → historial → Usuarios → Documentos, recarga y navegación móvil.

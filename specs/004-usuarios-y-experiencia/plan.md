@@ -17,3 +17,6 @@ Dos cuentas separadas, denegaciones, historial, mensajes de error/éxito, avisos
 
 ## Contratos compartidos
 [Modelo de datos](../001-consultar-con-fuentes/data-model.md), [API](../001-consultar-con-fuentes/contracts/api.md), [pruebas integradas](../001-consultar-con-fuentes/quickstart.md).
+
+## Corrección del flujo administrativo
+Reutilizar AdminLayout en las rutas compartidas del chat para ADMIN y seleccionar Sidebar por rol. Conservar URLs e historial existentes, permisos del servidor y navegación del consultante. No cambia contratos ni modelo de datos. Verificar tipos, compilación y recorrido real en navegador a 1440 y 390 px.

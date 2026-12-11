@@ -50,9 +50,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
     { label: 'Usuarios', path: '/admin/usuarios', icon: Users },
     { label: 'Consultar a YachayBot', path: '/app/chat', icon: Sparkles },
   ];
-  const isAdminPortal=role==='ADMIN'&&location.pathname.startsWith('/admin');
-  const currentItems=isAdminPortal?adminNavItems:studentNavItems;
-  if(role==='ADMIN'&&!isAdminPortal) currentItems.push({label:'Administrar documentos',path:'/admin/documentos',icon:Layers});
+  const isAdminPortal = role === 'ADMIN';
+  const currentItems = isAdminPortal ? adminNavItems : studentNavItems;
 
   return (
     <>
@@ -86,6 +85,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
             const Icon = item.icon;
             const basePath = item.path.split('?')[0];
             const isActive =
+              (isAdminPortal && basePath === '/app/chat' && location.pathname.startsWith('/app/')) ||
               location.pathname === basePath ||
               (basePath !== '/app/dashboard' &&
                 basePath !== '/staff/dashboard' &&

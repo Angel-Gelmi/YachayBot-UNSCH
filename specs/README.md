@@ -14,7 +14,7 @@ Cada carpeta representa una funcionalidad del producto, no un turno de conversac
 
 - `spec.md` define el comportamiento y los criterios verificables.
 - `plan.md` define diseño, dependencias y verificación.
-- `tasks.md` conserva una única ubicación por tarea. Los identificadores T001–T062 son globales y no se renumeran.
+- `tasks.md` conserva una única ubicación por tarea. Los identificadores T001–T063 son globales y no se renumeran.
 - Para trabajar en una funcionalidad, selecciona su carpeta con `SPECIFY_FEATURE_DIRECTORY=specs/<carpeta>`; el estado predeterminado sigue en `.specify/feature.json`.
 - Los cambios de alcance CR son registros transversales, no funcionalidades independientes.
 
@@ -30,6 +30,6 @@ Se conservan estas rutas por compatibilidad con el importador, los scripts y el 
 
 ## Estado al reorganizar
 
-62 IDs únicos: 59 acreditados, 2 retirados (T043 y T046), 1 pendiente (T061, en **003-ocr-y-validacion**). T062 acredita solo el conteo de la serie 100; no resuelve todos los campos y falsos conflictos pendientes de T061. Los informes anteriores conservan los totales de su fecha.
+63 IDs únicos: 60 acreditados, 2 retirados (T043 y T046), 1 pendiente (T061, en **003-ocr-y-validacion**). T062 acredita solo el conteo de la serie 100; no resuelve todos los campos y falsos conflictos pendientes de T061. Los informes anteriores conservan los totales de su fecha.
 
 La organización no cambia el servidor, las bases de datos, las fuentes ni las cuentas. No se adopta el dominio de membresías/productos de la imagen: esa imagen se usa únicamente como referencia de estructura.
