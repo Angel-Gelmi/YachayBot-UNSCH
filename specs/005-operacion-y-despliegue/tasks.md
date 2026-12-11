@@ -1,0 +1,32 @@
+# Tareas: Operación, calidad y despliegue
+
+IDs y estados conservados del registro anterior. No se han repetido pruebas por reorganizar documentos. `[X]`/`[x]`: acreditada históricamente; `[ ]`: pendiente; `[–]`: retirada, no aprobada. Los cambios CR prevalecen sobre instrucciones históricas sustituidas.
+
+**Dependencias:** Da soporte a todas las funcionalidades. T046 es un cierre histórico retirado, no una aceptación vigente pendiente de simular.
+
+Los archivos de aplicación se resuelven desde `remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/`. Las referencias `specs/...` se resuelven desde la raíz.
+
+## Tareas asignadas
+
+- [X] T001 En `package.json` y `package-lock.json`, comprobar Node 24 y la instalación reproducible con el lockfile; habilitar las dependencias y comandos que faltan para PDF.js, Playwright y las pruebas sobre PostgreSQL/pgvector. Registrar la línea base de compilación, tipos y pruebas en `README.md`.
+
+- [X] T002 [P] Configurar en `server/config.ts` y `.env.example` las rutas absolutas a manifiesto, originales, almacenamiento durable, Poppler y Tesseract español; probar disponibilidad de herramientas y separar configuración de prueba, modelo de generación e identidad de embeddings.
+
+- [X] T003 [P] Preparar en `server/tests/fixtures/acceptance.ts` la base PostgreSQL/pgvector aislada, dos estudiantes, dos áreas con personal y un administrador; guardar evidencias con runId y sin credenciales. Configurar INSTITUTIONAL/OFFICIAL para aceptación con originales e ISOLATED_TEST/TEST para ensayos ficticios, con bases, almacenamiento y cuentas separados. Verificar el aislamiento al arrancar el arnés; fallar si comparte recursos institucionales. La política se fija en servidor, nunca desde la petición estudiantil; usar los mismos servicios de carga, revisión, publicación, búsqueda y citas, sin convertir TEST a OFFICIAL.
+
+- [X] T004 Escribir en `server/tests/migration.test.ts` pruebas de instalación nueva, instalación heredada y segunda ejecución sobre PostgreSQL; comprobar que perduran IDs, usuarios, originales, mensajes y citas, y que datos de ejemplo quedan fuera del portal.
+
+- [X] T005 Ampliar `prisma/schema.prisma` con los campos y relaciones de `specs/001-consultar-con-fuentes/data-model.md`, incluidos lotes, trabajos, evidencia por afirmación, tickets, auditoría y outbox. Usar UUID salvo claves estables; timestamps UTC y fechas normativas inclusivas en America/Lima. Conservar autor, origen y ámbito de cada registro. Respetar literalmente estas restricciones de `specs/001-consultar-con-fuentes/data-model.md`: stableKey único. Cada documento representa un ámbito normativo coherente; varias versiones. No mezclar bachiller/título ni modalidades. SHA-256 único; bytes inmutables. Archivo externo al webroot; hash y tamaño comprobables. Unique(documentId,label). URL y fechas no deducidas de fecha de carga. `scope` estructurado: trámite, modalidad, semestre/facultad si aplica; vigencia explícita o motivación validada de continuidad sin fin. Cita siempre resuelve por id. Un puntero vigente por documento y ámbito. Solo apunta a generación completa de esa versión. Actualización atómica. Unique(versionId,sequence). Candidata independiente; resultados servidos inmutables. Si se corrige texto o cambia modelo, crear otra generación. Unique(generationId,physicalPage), página física 1..N. Cajas normalizadas respecto a imagen orientada y transformación al original. Correcciones conservan rawText. Toda página tiene resolución explícita. Una página física por chunk; no cortar encabezado/unidad de una fila. El fragmento d puede conservar el título y contexto de adjuntos sin perder su offset. FK restrict para chunks citados. Trabajo durable. Una ejecución activa por generación/etapa; checkpoints por página. Procesos viejos no escriben tras perder lease (token de fencing). Unique(actorId,idempotencyKey) y Unique(batchId,clientItemId). Un fallo no revierte los otros. Guardar metadatos de rechazo, no el archivo inválido como original publicado. Unique(manifestKey,expectedHash). Repetir arranque devuelve resultado existente y no restablece estados. Hash distinto requiere versión nueva/revisión, nunca overwrite.
+
+- [X] T006 Crear la migración incremental `prisma/migrations/20261208000100_consultas_fuentes/migration.sql`. Aplicar «stableKey único», «SHA-256 único; bytes inmutables», «Unique(documentId,label)», «Unique(versionId,sequence)», «Unique(generationId,physicalPage), página física 1..N», «FK restrict para chunks citados», «Unique(actorId,idempotencyKey) y Unique(batchId,clientItemId)» y «Unique(manifestKey,expectedHash)». Garantizar un puntero por documento/ámbito y una ejecución activa por generación/etapa. Completar registros históricos antes de exigir claves obligatorias; marcar evidencia antigua sin original como histórica no verificada.
+
+- [X] T007 Aplicar/reanudar migraciones en `prisma/migrate.ts` y `server/db/prisma.ts`; eliminar la reconstrucción automática de `.pgdata`. En `prisma/seed.ts` separar datos TEST y cuentas de instalación. Verificar T004 en una copia y asegurar que FAQ y trámites ficticios queden excluidos del portal oficial.
+
+- [X] T008 Definir en `server/validation/schemas.ts` y `src/types.ts` los contratos de `specs/001-consultar-con-fuentes/contracts/api.md`: versiones, progreso, revisión esperada, solicitud idempotente, respuesta por afirmación y errores 401/403/404/409/413/422/503. Mantener transferencia, preparación, revisión y publicación como dimensiones separadas.
+
+- [X] T045 Ejecutar regresión de compilación, tipos, Vitest/Supertest y Playwright sobre PostgreSQL/pgvector en `specs/001-consultar-con-fuentes/quickstart.md`; medir p95 del catálogo/estado ≤2 s y progreso visible ≤5 s con conexión sana. Registrar entorno, tiempos separados de OCR/chat y resultados con proveedor real frente a dobles.
+
+- [–] T046 **RETIRADA/SUSTITUIDA POR CR-003; no acreditada como PASS.** Completar la matriz en `specs/001-consultar-con-fuentes/quickstart.md` para P01–P17, A1–A17 y SC-001–SC-007: esperado, observado, PASS/FAIL, runId, versión, corpus/huellas, fragmentos, tiempos y cita abierta. Adjuntar evidencia móvil y escritorio; ante fallo, corregir la tarea afectada y repetir el recorrido.
+
+## Historial y evidencia
+[Registro anterior íntegro](../001-consultar-con-fuentes/history/pre-organizacion-modular/tasks.md). [Informes y reglas compartidas](../README.md#documentos-compartidos). Las tareas completadas no se reabren por esta reorganización.

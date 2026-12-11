@@ -1,3 +1,5 @@
+> **Organización modular:** esta carpeta es propietaria del chat, recuperación y citas. Los apartados transversales del documento original conservan contexto; el [índice de funcionalidades](../README.md) define la propiedad actual. No reactivar alcance retirado por CR-003.
+
 > **Alcance vigente CR-003 · 2026-12-11 · constitución 3.0.0.** YachayBot responde preguntas
 > sobre PDFs oficiales para estudiantes y personas externas con cuenta. Se retiran atención
 > de oficinas, tickets, derivaciones y la prueba humana P13/SC-003. Los apartados anteriores

@@ -4,8 +4,8 @@ Asistente de consultas universitarias basado en documentos, con recuperación de
 
 - [Aplicación e instrucciones](remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/README.md)
 - [Despliegue](remix-yachaybot-unsch---mesa-de-ayuda-universitaria-inteligente/DEPLOYMENT.md)
-- [Especificación](specs/001-consultar-con-fuentes/spec.md)
-- [Tareas y estado](specs/001-consultar-con-fuentes/tasks.md)
+- [Especificaciones por funcionalidad](specs/README.md)
+- [Tareas y estado por funcionalidad](specs/README.md#estado-al-reorganizar)
 - [Constitución](.specify/memory/constitution.md)
 - [Fuentes oficiales](docs/fuentes-oficiales-unsch/README.md)
 
