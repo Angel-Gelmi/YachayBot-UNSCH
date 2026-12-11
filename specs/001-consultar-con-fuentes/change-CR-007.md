@@ -16,3 +16,22 @@ La recuperación y composición conservan el identificador numérico de serie/se
 
 ## Pendiente real
 Resolver la extracción estructurada de las tablas de páginas 26–27, contrastar ambas lecturas y computar el total por semestre sin confundir cursos con créditos. Todavía no existe una respuesta positiva acreditada para el conteo solicitado. Otras consultas exploratorias sobre el currículo devolvieron falsos conflictos entre pasajes distintos: falta ajustar esa comparación y evaluar consultas del documento, sin marcarlo como resuelto.
+
+## Ampliación comprobada: conteo de la serie 100
+
+Se cotejaron visualmente los PNG de 300 dpi de las páginas físicas 26 y 27. Resultado: columna N.º 1–6 para impar y 1–5 para par, con fila 6 en página 27. Se contrastó con Tesseract spa PSM6 aplicado solamente a la columna N.º, después de retirar las líneas de cuadrícula con OpenCV: ambas lecturas coinciden. El primer OCR regional de tablas completas todavía fallaba; no se usó para validar campos discrepantes.
+
+Se añadieron dos pasajes acotados al índice con método `system-visual-plus-column-ocr/1.0.0`, actor `SYSTEM_ASSISTANT_VISUAL_REVIEW`, `humanReview:false`, huella original, coordenadas, lecturas regionales y páginas de continuidad. Solo se valida la enumeración; los 139 pasajes dudosos anteriores conservan su estado. Total ahora: 172 pasajes validados. Esta es una intervención del asistente registrada, no una mejora automática del OCR de todos los documentos.
+
+`table-count.ts` calcula la cantidad desde enumeraciones continuas verificadas, exige ambos semestres para un total, evita duplicados y mezcla de versiones, y permite consultar cada semestre. No contiene preguntas o respuestas específicas. El resultado derivado se distingue del texto de las columnas citado como evidencia. La búsqueda incorpora estas evidencias estructuradas dentro de las generaciones y versiones autorizadas.
+
+Resultados reales de runQuery sobre el PDF aportado:
+- Pregunta literal del usuario: ANSWERED, 12 asignaturas en total, 6 impar y 6 par; dos citas del original correcto, páginas 26 y 26–27.
+- «¿Cuántas asignaturas tiene el semestre 100 impar?»: ANSWERED, 6.
+- «¿Cuántos cursos tiene el semestre 100 par?»: ANSWERED, 6.
+
+Once pruebas unitarias/relevancia aprobadas, tipos y compilación correctos. Se amplió el visor para mostrar la continuación de una cita multipágina sin salir del mensaje. Conserva avisos de enlace referencial y de vigencia no comprobada.
+
+Pendiente: corregir nombres y demás columnas de las tablas si se quieren responder esas preguntas, y resolver los falsos conflictos de las otras consultas del currículo. No se declara que todo el documento ni toda pregunta esté resuelta.
+
+Cierre T062: prueba desde el portal estudiantil aprobada: pregunta enviada, respuesta de 12 asignaturas, dos citas y páginas 26 y 27 renderizadas (READY). Captura local: `APP/evidence/series100/count-positive.png`. Regresión RAG/citas: 6/6 aprobadas. Los avisos de fuente y la exclusión de otros pasajes dudosos permanecen. T061 sigue pendiente para los demás campos y conflictos.

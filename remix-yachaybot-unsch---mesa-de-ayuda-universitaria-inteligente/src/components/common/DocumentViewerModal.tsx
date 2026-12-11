@@ -28,7 +28,8 @@ export function DocumentViewerModal({versionId,citationId,highlightChunkId,initi
      <p>{data.pageCount?'Original de '+data.pageCount+' páginas. ':''}{data.printedLabel?'Folio impreso: '+data.printedLabel+'. ':''}{data.historical?'Cita histórica: conserva la versión utilizada.':''}</p>
      {data.quote&&<blockquote>{data.quote}</blockquote>}
      <div className="actions"><a href={data.sourceUrl} target="_blank" rel="noreferrer">{data.sourceWarning?'Enlace referencial (no es el original)':'Publicación oficial'}</a><a href={data.originalUrl} target="_blank" rel="noreferrer">Abrir PDF completo</a></div>
-     <PdfCanvas url={data.originalUrl} page={data.physicalPage||initialPage||1} quote={data.quote} highlightBoxes={data.highlightBoxes}/>
+     <PdfCanvas url={data.originalUrl} page={data.physicalPage||initialPage||1} quote={data.quote} highlightBoxes={data.highlightBoxes?.filter((b:any)=>!b.physicalPage||b.physicalPage===(data.physicalPage||initialPage||1))}/>
+     {data.pageEnd>data.physicalPage&&data.pageEnd<=data.pageCount&&Array.from({length:Math.min(data.pageEnd-data.physicalPage,5)},(_,i)=>data.physicalPage+i+1).map(page=><section key={page}><h4>Continuación · Página física {page}</h4><PdfCanvas url={data.originalUrl} page={page}/></section>)}
      <details><summary>Identificación de la copia</summary><p className="hash">{data.sha256}</p><p>La cita conserva esta versión del original.</p></details>
    </>}
  </aside>;

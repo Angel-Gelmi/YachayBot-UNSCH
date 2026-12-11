@@ -251,3 +251,5 @@ T056–T058 verificadas: tipos/compilación y 5/5 pruebas de navegador. Evidenci
 ## CR-007: consultas del currículo aportado
 - [X] T060 Respetar serie/semestre numérico en recuperación y composición, identificar tabla dudosa y verificar la pregunta exacta con apertura del original. Evidencia en change-CR-007.md.
 - [ ] T061 Resolver y contrastar tablas de páginas 26–27 para contar asignaturas por semestre; corregir falsos conflictos en preguntas del currículo y acreditar respuestas positivas.
+
+- [X] T062 Acreditar conteo estructurado de la serie 100 con dos lecturas, 3 consultas reales y apertura de cita multipágina. Subtarea de T061; T061 permanece abierta para otros campos y falsos conflictos.

@@ -51,6 +51,11 @@ export async function retrieve(query:string, options:{at?:Date;scope?:string;lim
  AND (NOT(c."generationId"=ANY($4::text[])) OR EXISTS(SELECT 1 FROM "PassageValidation" pv WHERE pv."chunkId"=c.id AND pv.status IN ('AUTO_VALIDATED','HUMAN_HISTORICAL')))
  ORDER BY c.embedding <=> $1::vector, c."pageStart",c."chunkIndex" LIMIT 45`,
  '['+embedding.join(',')+']',ids,config.embeddingIdentity,automaticIds);
+ const requestedSeries=academicSeries(query);
+ if(requestedSeries){
+  const tables=await prisma.$queryRawUnsafe<any[]>(`SELECT c.*,pv.status AS "validationStatus",pv.evidence AS "validationEvidence",1.0 AS similarity FROM "DocumentChunk" c JOIN "PassageValidation" pv ON pv."chunkId"=c.id WHERE c."generationId"=ANY($1::text[]) AND c."embeddingIdentity"=$2 AND pv.status='AUTO_VALIDATED' AND pv.evidence->'tableCount'->>'series'=$3`,ids,config.embeddingIdentity,requestedSeries);
+  for(const t of tables){const i=rows.findIndex(r=>r.id===t.id);if(i>=0)rows.splice(i,1);rows.unshift(t);}
+ }
  const tokens=normalize(query).match(/[a-z]{4,}/g)||[];
  const stop=new Set(['cuantas','cuantos','cuanto','cuando','como','para','sobre','desde','tiene','pide','cual','cuales','documento','bachiller','estatuto','tupa','calendario','presencial','quien','indica','fecha','fechas','segun']);
  const important=tokens.filter(t=>!stop.has(t)).map(t=>t.startsWith('foto')?'fotograf':t);
@@ -59,7 +64,7 @@ export async function retrieve(query:string, options:{at?:Date;scope?:string;lim
  const chunks=rows.filter(row=>articleMatch(row.content)&&matchesAcademicSeries(query,row.content)).map(row=>{
    const publication=publications.find(p=>p.generationId===row.generationId)!;
    const lexical=important.length?important.filter(t=>normalize(row.content).includes(t.slice(0,6))).length/important.length:0;
-   return {...row,score:Number(row.similarity)*0.7+lexical*0.3,publication};
+   return {...row,score:row.validationEvidence?.tableCount?1:Number(row.similarity)*0.7+lexical*0.3,publication};
  }).sort((a,b)=>b.score-a.score||a.pageStart-b.pageStart).slice(0,options.limit||8);
  const doubts=await prisma.$queryRawUnsafe<any[]>('SELECT pv.*,v.version,d.title FROM "PassageValidation" pv JOIN "DocumentPage" p ON p.id=pv."pageId" JOIN "IndexGeneration" g ON g.id=p."generationId" JOIN "DocumentVersion" v ON v.id=g."versionId" JOIN "Document" d ON d.id=v."documentId" WHERE pv."generationId"=ANY($1::text[]) AND pv.status=\'DOUBTFUL\'',ids);
  const series=academicSeries(query);

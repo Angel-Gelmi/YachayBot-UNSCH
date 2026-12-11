@@ -22,3 +22,15 @@ Plantea un tema por pregunta e identifica el documento cuando lo conozcas. Por e
 Para comprobar los límites, pregunta: «¿Cuántas fotos pide el FUT de bachiller y cuánto cuesta tomarlas en un estudio?». Debe responder el requisito y aclarar que el precio comercial no está respaldado. También puedes preguntar por una fecha no cubierta: el sistema debe reconocer que le falta evidencia.
 
 Abre siempre la cita para comprobar la página y la edición. Si una respuesta se desvía, conserva la pregunta y la respuesta concreta para evaluar ese caso; reformular no sustituye corregir un fallo del sistema.
+
+## PDF aportado: Currículo 2018 reajustado de Ingeniería de Sistemas (138 páginas)
+
+Conteos verificados contra las páginas físicas 26–27, manteniendo el aviso de enlace referencial y vigencia no comprobada:
+
+| Pregunta probada | Respuesta observada |
+|---|---|
+| ¿Cuántos cursos llevan los estudiantes de Ingeniería de Sistemas de la serie 100? | 12 entre los dos semestres: 6 en impar y 6 en par. |
+| ¿Cuántas asignaturas tiene el semestre 100 impar? | 6 asignaturas. |
+| ¿Cuántos cursos tiene el semestre 100 par? | 6 asignaturas. |
+
+El conteo no confirma nombres, créditos ni prerrequisitos que sigan dudosos. Las respuestas anteriores a la corrección se conservan como historial; envía una pregunta nueva.
